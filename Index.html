@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGHAV MADHAV SAFE PARK — Smart Vehicle Safety &amp; Emergency Alert System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    :root {
+      --navy-950: #0b1636;
+      --navy-900: #11224e;
+      --navy-800: #1e3a8a;
+      --blue-600: #2563eb;
+      --blue-50: #eff6ff;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --red-50: #fef2f2;
+      --green-600: #16a34a;
+      --green-700: #15803d;
+      --green-50: #f0fdf4;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --gold-600: #b45309;
+      --gold-100: #fef3c7;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 13.5px; scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.48;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Indian Tricolour Government-Grade Top Ribbon */
+    .tricolour-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #ff9933 0%, #ff9933 33.33%, #ffffff 33.33%, #ffffff 66.66%, #138808 66.66%, #138808 100%);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    /* Top Branded Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 60%, var(--navy-800) 100%);
+      color: var(--white);
+      padding: 12px 16px;
+      box-shadow: 0 4px 18px rgba(11, 22, 54, 0.25);
+      position: sticky;
+      top: 4px;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .brand-logo-box img, .brand-logo-box svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-title {
+      font-size: 1.22rem;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+      color: var(--white);
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #fde047;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
+    .nav-btn-accent {
+      background: #f59e0b;
+      color: var(--navy-950);
+      border-color: #fbbf24;
+    }
+    .nav-btn-accent:hover { background: #fbbf24; }
+
+    /* Main Layout */
+    .main-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px 14px 32px;
+    }
+    .narrow { max-width: 560px; margin: 0 auto; }
+    .hidden { display: none !important; }
+    .stack-sm { display: flex; flex-direction: column; gap: 10px; }
+    .stack-md { display: flex; flex-direction: column; gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+
+    /* Cards */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-pad { padding: 16px; }
+
+    /* Badges */
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .badge-green, .badge-active { background: #dcfce7; color: #166534; }
+    .badge-blank, .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+      line-height: 1.2;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-sm { padding: 8px 12px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-xs { padding: 5px 8px; font-size: 0.74rem; border-radius: 6px; }
+    .btn-full { width: 100%; }
+    .btn-navy { background: var(--navy-900); color: var(--white); }
+    .btn-navy:hover { background: var(--navy-800); }
+    .btn-blue { background: var(--blue-600); color: var(--white); }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-red { background: var(--red-600); color: var(--white); }
+    .btn-red:hover { background: var(--red-700); }
+    .btn-green { background: var(--green-600); color: var(--white); }
+    .btn-green:hover { background: var(--green-700); }
+    .btn-amber { background: var(--amber-600); color: var(--white); }
+    .btn-amber:hover { background: #b45309; }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #b45309); color: var(--white); }
+    .btn-light { background: var(--slate-100); color: var(--slate-900); border-color: var(--slate-300); }
+    .btn-light:hover { background: var(--slate-200); }
+    .btn-outline-red { background: var(--white); color: var(--red-600); border-color: #fca5a5; }
+    .btn-outline-red:hover { background: var(--red-50); }
+    .btn-outline-blue { background: var(--white); color: var(--blue-600); border-color: #93c5fd; }
+    .btn-outline-blue:hover { background: var(--blue-50); }
+    .btn-outline-amber { background: var(--white); color: #b45309; border-color: #fcd34d; }
+    .btn-outline-amber:hover { background: var(--amber-50); }
+
+    /* Inputs */
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.79rem; font-weight: 700; color: var(--slate-700); }
+    .input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: var(--slate-900);
+      background: var(--white);
+    }
+    .input:focus { outline: none; border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
+
+    /* Hero & Compliance Strip */
+    .hero-box {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-800));
+      color: var(--white);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-box h1 { font-size: 1.55rem; font-weight: 900; line-height: 1.2; }
+    .hero-box p { font-size: 0.9rem; color: #dbeafe; }
+    .compliance-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+    .comp-item {
+      text-align: center;
+      padding: 8px 6px;
+      background: var(--slate-50);
+      border-radius: 8px;
+      border: 1px solid var(--slate-200);
+    }
+    .comp-item strong { display: block; font-size: 0.84rem; color: var(--navy-900); }
+    .comp-item span { font-size: 0.72rem; color: var(--slate-600); }
+
+    /* Emergency Vehicle Hero */
+    .vehicle-hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: var(--white);
+      padding: 18px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .plate-badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--white);
+      color: var(--slate-900);
+      border: 2.5px solid var(--slate-900);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+    .plate-ind {
+      background: #1d4ed8;
+      color: var(--white);
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 8px 7px;
+      letter-spacing: 0.5px;
+    }
+    .plate-num {
+      font-size: 1.4rem;
+      font-weight: 900;
+      letter-spacing: 1.6px;
+      padding: 5px 14px;
+    }
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* National 112/108 Bar */
+    .helpline-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      padding: 12px 14px;
+      background: #fef2f2;
+      border-bottom: 1px solid #fecaca;
+    }
+
+    /* 4 Emergency Alert Cards */
+    .alert-card {
+      border-radius: 11px;
+      padding: 14px;
+      border: 1.5px solid var(--slate-200);
+    }
+    .alert-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 4px; }
+    .alert-card p { font-size: 0.82rem; color: var(--slate-700); margin-bottom: 10px; }
+    .alert-accident { background: #fef2f2; border-color: #fca5a5; }
+    .alert-accident h3 { color: var(--red-700); }
+    .alert-parking { background: #eff6ff; border-color: #93c5fd; }
+    .alert-parking h3 { color: #1d4ed8; }
+    .alert-towing { background: #fffbeb; border-color: #fcd34d; }
+    .alert-towing h3 { color: #b45309; }
+    .alert-risk { background: #fdf2f8; border-color: #f9a8d4; }
+    .alert-risk h3 { color: #9d174d; }
+    .btn-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .btn-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--white);
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 110px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+    }
+
+    /* Tables */
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--slate-200); vertical-align: middle; }
+    th { background: var(--slate-50); color: var(--slate-700); font-weight: 800; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Stat Cards */
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .stat-card span { font-size: 0.76rem; color: var(--slate-500); font-weight: 700; }
+    .stat-card strong { display: block; font-size: 1.5rem; font-weight: 900; color: var(--navy-900); margin-top: 2px; }
+
+    /* Bulk QR Grid */
+    .bulk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 12px;
+    }
+    .mini-sticker {
+      background: var(--white);
+      border: 2px solid var(--navy-900);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .mini-sticker img { width: 100%; max-width: 165px; border-radius: 6px; border: 1px solid var(--slate-200); }
+
+    /* Permission Denied Notice */
+    .perm-denied-box {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      color: #991b1b;
+      padding: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+    .modal-box {
+      background: var(--white);
+      width: 100%;
+      max-width: 480px;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .modal-close {
+      background: var(--slate-100);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Certificate Frame */
+    .cert-frame {
+      border: 6px double #b45309;
+      background: linear-gradient(180deg, #fffdf7 0%, #fef9eb 100%);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      padding: 11px 14px;
+      border-radius: 10px;
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+    .toast-success { background: var(--green-700); }
+    .toast-error { background: var(--red-700); }
+    .toast-warning { background: var(--amber-600); }
+    .toast-info { background: var(--navy-900); }
+
+    /* Branded Footer */
+    .site-footer {
+      background: var(--navy-950);
+      color: #cbd5e1;
+      padding: 16px;
+      text-align: center;
+      margin-top: auto;
+      border-top: 3px solid #f59e0b;
+    }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+    .footer-logo-sm {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--white);
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .footer-logo-sm img, .footer-logo-sm svg { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Print Styles */
+    @media print {
+      .tricolour-bar, .site-header, .site-footer, .no-print, .toast-wrap { display: none !important; }
+      body { background: #ffffff; }
+      .main-wrap { padding: 0; max-width: 100%; }
+      .bulk-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .mini-sticker { break-inside: avoid; }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2, .grid-3, .grid-4, .compliance-strip { grid-template-columns: 1fr; }
+      .btn-grid-3 { grid-template-columns: 1fr; }
+      .btn-grid-2 { grid-template-columns: 1fr 1fr; }
+      .header-inner { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tricolour-bar"></div>
+
+  <!-- TOP BRANDED HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup" onclick="App.showHome()">
+        <div class="brand-logo-box js-brand-logo"></div>
+        <div>
+          <div class="brand-title">RAGHAV MADHAV SAFE PARK</div>
+          <div class="brand-sub">Vehicle Safety &amp; Emergency Alert System • All-India</div>
+        </div>
+      </div>
+      <nav class="header-nav no-print">
+        <button type="button" class="nav-btn" onclick="App.showHome()">🏠 Home</button>
+        <button type="button" class="nav-btn nav-btn-accent" onclick="App.showSelfReg()">✨ Free Self-Register QR</button>
+        <button type="button" class="nav-btn" onclick="App.showOwnerPortal()">👤 Owner Portal</button>
+        <button type="button" class="nav-btn" onclick="App.showFranchisePortal()">🤝 Franchise</button>
+        <button type="button" class="nav-btn" onclick="App.showAdminPortal()">🛡️ Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="main-wrap">
+
+    <!-- =================================================================
+         VIEW 1: HOME & QUICK LOOKUP
+    ================================================================= -->
+    <section id="view-home" class="view stack-md">
+      <div class="hero-box">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <span class="badge-pill badge-amber">🇮🇳 ALL-INDIA SMART VEHICLE QR SAFETY</span>
+          <span class="badge-pill badge-active js-cloud-badge">💾 Local Mode</span>
+        </div>
+        <h1>Instant Dual-Contact Emergency &amp; Parking Alerts</h1>
+        <p>Scan any RAGHAV MADHAV SAFE PARK QR sticker to immediately reach the Vehicle Owner &amp; Family Member with Live GPS location during Accidents, Wrong Parking, Towing, or Vehicle Risk.</p>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-amber" onclick="App.showSelfReg()">✨ Free Self-Register New QR (Dual OTP)</button>
+          <button type="button" class="btn btn-green" onclick="App.openSticker('RMSP1001')">🚨 Test Active QR (RMSP1001)</button>
+          <button type="button" class="btn btn-light" onclick="App.openSticker('RMSP1002')">🆕 Test Blank QR (RMSP1002)</button>
+        </div>
+      </div>
+
+      <!-- Government-Grade Compliance Strip -->
+      <div class="compliance-strip">
+        <div class="comp-item"><strong>28 States &amp; 8 UTs</strong><span>Pan-India Ready</span></div>
+        <div class="comp-item"><strong>112 &amp; 108 Direct</strong><span>National Helplines</span></div>
+        <div class="comp-item"><strong>Dual Contact SOS</strong><span>Owner + Family Alert</span></div>
+        <div class="comp-item"><strong>ISO QR + Audit</strong><span>0.5s Fast Scan</span></div>
+      </div>
+
+      <!-- Lookup Sticker ID Card -->
+      <div class="card card-pad">
+        <h2 style="font-size:1.05rem; margin-bottom:6px;">🔍 Open or Test Any Sticker ID</h2>
+        <p style="font-size:0.82rem; color:var(--slate-600); margin-bottom:10px;">Enter a Sticker ID (e.g., <strong>RMSP1001</strong> active, <strong>RMSP1002</strong> blank) to simulate scanning that QR code.</p>
+        <form id="home-lookup-form" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="home-lookup-id" type="text" class="input" style="flex:1; min-width:180px;" placeholder="Enter Sticker ID (e.g., RMSP1001)" required />
+          <button type="submit" class="btn btn-navy">Open Sticker →</button>
+        </form>
+      </div>
+
+      <!-- Quick Portal Cards -->
+      <div class="grid-3">
+        <div class="card card-pad stack-sm">
+          <h3 style="font-size:0.98rem; color:var(--navy-900);">👤 Vehicle Owner Portal</h3>
+          <p style="font-size:0.8rem; color:var(--slate-600);">Edit contacts, toggle Night Privacy Mode, view Scan History, or recover forgotten PIN via Dual OTP.</p>
+          <button type="button" class="btn btn-sm btn-blue btn-full" onclick="App.showOwnerPortal()">Open Owner Portal</button>
+        </div>
+        <div class="card card-pad stack-sm">
+          <h3 style="font-size:0.98rem; color:var(--navy-900);">🤝 Franchise Partner Portal</h3>
+          <p style="font-size:0.8rem; color:var(--slate-600);">Generate blank QRs in global sequence, activate on-spot for customers, &amp; view Lifetime Allotment Certificate.</p>
+          <button type="button" class="btn btn-sm btn-amber btn-full" onclick="App.showFranchisePortal()">Franchise Login (FR001 / 2222)</button>
+        </div>
+        <div class="card card-pad stack-sm">
+          <h3 style="font-size:0.98rem; color:var(--navy-900);">🛡️ Master Admin HQ</h3>
+          <p style="font-size:0.8rem; color:var(--slate-600);">Register franchises, issue certificates, bulk QR print, Cloud Sync, Masked Call API &amp; Audit Trail.</p>
+          <button type="button" class="btn btn-sm btn-navy btn-full" onclick="App.showAdminPortal()">Admin Login (PIN: 1234)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 2: PUBLIC EMERGENCY ALERT PAGE (ACTIVE QR SCAN)
+    ================================================================= -->
+    <section id="view-emergency" class="view narrow stack-md hidden">
+      <div class="card">
+        <div class="vehicle-hero">
+          <span id="em-mode-badge" class="badge-pill badge-green">📞 Direct Emergency Mode • Auto-Masked Ready</span>
+          <div>
+            <div class="plate-badge">
+              <span class="plate-ind">IND</span>
+              <span id="em-plate" class="plate-num">UP 14 AB 1234</span>
+            </div>
+          </div>
+          <div class="meta-chips">
+            <span id="em-owner-name" class="meta-chip">👤 Vehicle Owner</span>
+            <span id="em-state" class="meta-chip">📍 India</span>
+            <span id="em-id-chip" class="meta-chip">ID: RMSP1001</span>
+            <span id="em-blood" class="meta-chip hidden">🩸 Blood: O+</span>
+          </div>
+        </div>
+
+        <!-- National Emergency Helplines -->
+        <div class="helpline-bar">
+          <a href="tel:112" class="btn btn-sm btn-red" onclick="App.logNational('112 Police/Emergency')">🚓 Dial 112 (Emergency)</a>
+          <a href="tel:108" class="btn btn-sm btn-navy" onclick="App.logNational('108 Ambulance')">🚑 Dial 108 (Ambulance)</a>
+        </div>
+
+        <div class="card-pad stack-sm">
+          <div id="em-night-notice" class="hidden" style="background:#fef3c7; border:1px solid #fcd34d; color:#92400e; padding:9px 12px; border-radius:8px; font-size:0.82rem; font-weight:700;">
+            🌙 Night Privacy Mode is ON — Wrong Parking voice calls are muted. Accident, Towing &amp; Risk alerts remain 24x7 active.
+          </div>
+
+          <!-- 1. Accident / Medical Emergency -->
+          <div class="alert-card alert-accident">
+            <h3>🚨 1. Accident / Medical Emergency</h3>
+            <p>Notify both Vehicle Owner &amp; Family Member immediately with Live GPS location.</p>
+            <div class="btn-grid-2">
+              <button type="button" class="btn btn-sm btn-red js-call-owner-btn" onclick="window.handleEmergencyAction('accident','call_owner')">📞 Call Owner</button>
+              <button type="button" class="btn btn-sm btn-navy js-call-family-btn" onclick="window.handleEmergencyAction('accident','call_family')">📞 Call Family</button>
+              <button type="button" class="btn btn-sm btn-green" onclick="window.handleEmergencyAction('accident','wa')">💬 WhatsApp + Live GPS</button>
+              <button type="button" class="btn btn-sm btn-outline-red" onclick="window.handleEmergencyAction('accident','sms')">✉️ SMS + Live GPS</button>
+            </div>
+          </div>
+
+          <!-- 2. Wrong Parking / Blocking Way -->
+          <div class="alert-card alert-parking">
+            <h3>🅿️ 2. Wrong Parking / Blocking Way</h3>
+            <p>Politely alert the vehicle owner if this vehicle is blocking a gate or driveway.</p>
+            <div class="btn-grid-3">
+              <button id="btn-park-owner" type="button" class="btn btn-sm btn-blue js-call-owner-btn" onclick="window.handleEmergencyAction('parking','call_owner')">📞 Call Owner</button>
+              <button type="button" class="btn btn-sm btn-green" onclick="window.handleEmergencyAction('parking','wa')">💬 WhatsApp Alert</button>
+              <button type="button" class="btn btn-sm btn-outline-blue" onclick="window.handleEmergencyAction('parking','sms')">✉️ SMS Alert</button>
+            </div>
+          </div>
+
+          <!-- 3. Towing / Traffic Police Alert -->
+          <div class="alert-card alert-towing">
+            <h3>🏗️ 3. Towing / Traffic Police Alert</h3>
+            <p>Warn the owner urgently if traffic police or a crane is about to tow this vehicle.</p>
+            <div class="btn-grid-3">
+              <button type="button" class="btn btn-sm btn-amber js-call-owner-btn" onclick="window.handleEmergencyAction('towing','call_owner')">📞 Call Owner</button>
+              <button type="button" class="btn btn-sm btn-green" onclick="window.handleEmergencyAction('towing','wa')">💬 WhatsApp Urgent + GPS</button>
+              <button type="button" class="btn btn-sm btn-outline-amber" onclick="window.handleEmergencyAction('towing','sms')">✉️ SMS Urgent + GPS</button>
+            </div>
+          </div>
+
+          <!-- 4. Vehicle Risk (Fire / Theft / Damage) -->
+          <div class="alert-card alert-risk">
+            <h3>🔥 4. Vehicle Risk (Fire / Theft / Damage)</h3>
+            <p>Report fire, theft attempt, or suspicious activity near this vehicle immediately.</p>
+            <div class="btn-grid-2">
+              <button type="button" class="btn btn-sm btn-red js-call-owner-btn" onclick="window.handleEmergencyAction('risk','call_owner')">📞 Call Owner</button>
+              <button type="button" class="btn btn-sm btn-navy js-call-family-btn" onclick="window.handleEmergencyAction('risk','call_family')">📞 Call Family</button>
+              <button type="button" class="btn btn-sm btn-green" onclick="window.handleEmergencyAction('risk','wa')">💬 WhatsApp + Live GPS</button>
+              <button type="button" class="btn btn-sm btn-outline-red" onclick="window.handleEmergencyAction('risk','sms')">✉️ SMS + Live GPS</button>
+            </div>
+          </div>
+
+          <!-- Live GPS Status & Complete Copy Fallback Strip -->
+          <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px; padding:11px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div>
+              <div style="font-size:0.78rem; font-weight:800; color:var(--navy-900);">📍 Live GPS Location Status</div>
+              <div id="em-gps-status" style="font-size:0.75rem; color:var(--slate-600);">Detecting location for emergency alerts...</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-xs btn-blue" onclick="App.captureGPS(true)">🔄 Refresh GPS</button>
+              <button type="button" class="btn btn-xs btn-light" onclick="window.handleEmergencyAction('accident','copy')">📋 Copy Alert + GPS</button>
+            </div>
+          </div>
+
+          <div style="text-align:center; padding-top:4px;">
+            <button id="em-owner-link" type="button" class="btn btn-xs btn-light">Are you the Owner? Manage Sticker →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 3: BLANK STICKER ON-SPOT ACTIVATION (PAYTM/PHONEPE STYLE)
+    ================================================================= -->
+    <section id="view-blank" class="view narrow stack-md hidden">
+      <div class="card card-pad stack-md">
+        <div>
+          <span class="badge-pill badge-blank">🆕 UNASSIGNED BLANK STICKER</span>
+          <h2 style="font-size:1.2rem; margin-top:6px;">Activate Sticker <span id="ba-title-id" style="color:var(--blue-600);"></span></h2>
+          <p style="font-size:0.82rem; color:var(--slate-600);">Link your vehicle, owner mobile, family emergency number &amp; recovery email. Once activated, scanning always opens the Emergency Alert Page.</p>
+        </div>
+        <form id="blank-activate-form" class="stack-sm">
+          <div class="grid-2">
+            <div class="field"><label>Vehicle Number *</label><input id="ba-vehicle" class="input" placeholder="e.g., UP 14 AB 1234" required /></div>
+            <div class="field"><label>Owner Full Name *</label><input id="ba-name" class="input" placeholder="Full Name" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Owner Mobile (10-digit) *</label><input id="ba-owner-phone" type="tel" maxlength="10" class="input" placeholder="10-digit mobile" required /></div>
+            <div class="field"><label>Family Emergency Mobile *</label><input id="ba-family-phone" type="tel" maxlength="10" class="input" placeholder="Different 10-digit mobile" required /></div>
+          </div>
+          <div class="field"><label>Recovery Email ID *</label><input id="ba-email" type="email" class="input" placeholder="email@example.com" required /></div>
+          <div class="grid-3">
+            <div class="field"><label>City *</label><input id="ba-city" class="input" placeholder="City" required /></div>
+            <div class="field"><label>State / UT *</label><select id="ba-state" class="input js-state-select" required></select></div>
+            <div class="field"><label>Blood Group</label><select id="ba-blood" class="input"><option value="">Optional</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          </div>
+          <div class="field"><label>Create 4-Digit Owner PIN *</label><input id="ba-pin" type="password" maxlength="4" class="input" placeholder="e.g., 1111" required /></div>
+          <button type="submit" class="btn btn-green btn-full">✅ Activate Sticker &amp; Go Live</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 4: FREE 3-STEP SELF-REGISTRATION (DUAL OTP)
+    ================================================================= -->
+    <section id="view-selfreg" class="view narrow stack-md hidden">
+      <div class="card card-pad stack-md">
+        <div>
+          <span class="badge-pill badge-green">✨ 100% FREE TESTING • DUAL OTP VERIFIED</span>
+          <h2 style="font-size:1.22rem; margin-top:6px;">Self-Register &amp; Generate Your Vehicle QR</h2>
+          <div style="display:flex; gap:6px; margin-top:8px;">
+            <span id="reg-ind-1" class="badge-pill badge-blue">1. Dual OTP</span>
+            <span id="reg-ind-2" class="badge-pill badge-blank">2. Vehicle Details</span>
+            <span id="reg-ind-3" class="badge-pill badge-blank">3. Download QR</span>
+          </div>
+        </div>
+
+        <!-- Step 1: Mobile + Email Dual OTP -->
+        <div id="reg-step-1" class="stack-sm">
+          <div class="field"><label>Owner Mobile Number (10-digit) *</label><input id="reg-phone" type="tel" maxlength="10" class="input" placeholder="Enter 10-digit mobile" /></div>
+          <div class="field"><label>Recovery Email ID *</label><input id="reg-email" type="email" class="input" placeholder="Enter valid email ID" /></div>
+          <button type="button" class="btn btn-blue btn-full" onclick="SelfReg.sendDualOTP()">📲 Send Dual OTP (Mobile + Email)</button>
+
+          <div id="reg-otp-box" class="stack-sm hidden" style="background:var(--blue-50); border:1px solid #bfdbfe; padding:12px; border-radius:10px;">
+            <div id="reg-demo-otp-msg" style="font-size:0.8rem; font-weight:700; color:var(--navy-900);"></div>
+            <div class="grid-2">
+              <div class="field"><label>Mobile OTP (6-digit) *</label><input id="reg-mobile-otp" maxlength="6" class="input" placeholder="6-digit OTP" /></div>
+              <div class="field"><label>Email OTP (6-digit) *</label><input id="reg-email-otp" maxlength="6" class="input" placeholder="6-digit OTP" /></div>
+            </div>
+            <button type="button" class="btn btn-green btn-full" onclick="SelfReg.verifyDualOTP()">✅ Verify Dual OTP &amp; Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Vehicle & Emergency Details -->
+        <form id="reg-step-2" class="stack-sm hidden">
+          <div class="grid-2">
+            <div class="field"><label>Vehicle Number *</label><input id="reg-vehicle" class="input" placeholder="e.g., DL 01 AB 1234" required /></div>
+            <div class="field"><label>Owner Full Name *</label><input id="reg-owner-name" class="input" placeholder="Full Name" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Family Emergency Mobile *</label><input id="reg-family-phone" type="tel" maxlength="10" class="input" placeholder="Different 10-digit number" required /></div>
+            <div class="field"><label>4-Digit Owner PIN *</label><input id="reg-pin" type="password" maxlength="4" class="input" placeholder="e.g., 1234" required /></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>City *</label><input id="reg-city" class="input" placeholder="City" required /></div>
+            <div class="field"><label>State / UT *</label><select id="reg-state" class="input js-state-select" required></select></div>
+            <div class="field"><label>Blood Group</label><select id="reg-blood" class="input"><option value="">Optional</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          </div>
+          <button type="submit" class="btn btn-green btn-full">🚀 Activate &amp; Generate Printable QR</button>
+        </form>
+
+        <!-- Step 3: Instant High-Res QR Ready -->
+        <div id="reg-step-3" class="stack-sm hidden" style="text-align:center;">
+          <div class="badge-pill badge-green" style="margin:0 auto;">✅ STICKER ACTIVATED IN GLOBAL SEQUENCE</div>
+          <h3 style="font-size:1.1rem;">Sticker ID: <span id="reg-done-id" style="color:var(--blue-600);"></span></h3>
+          <img id="reg-done-img" alt="Printable QR Sticker" style="width:100%; max-width:300px; margin:0 auto; border-radius:10px; border:2px solid var(--navy-900);" />
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-sm btn-green" onclick="StickerEngine.download($('reg-done-id').textContent,'png')">⬇️ Download PNG</button>
+            <button type="button" class="btn btn-sm btn-blue" onclick="StickerEngine.download($('reg-done-id').textContent,'jpg')">⬇️ Download JPG</button>
+            <button type="button" class="btn btn-sm btn-amber" onclick="StickerEngine.share($('reg-done-id').textContent)">📤 Share Sticker</button>
+            <button type="button" class="btn btn-sm btn-navy" onclick="App.openSticker($('reg-done-id').textContent)">🚨 Test Live Scan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 5: OWNER PORTAL (LOGIN, FORGOT PIN RECOVERY & DASHBOARD)
+    ================================================================= -->
+    <section id="view-owner-login" class="view narrow stack-md hidden">
+      <div class="card card-pad stack-md">
+        <div>
+          <span class="badge-pill badge-blue">👤 VEHICLE OWNER PORTAL</span>
+          <h2 style="font-size:1.2rem; margin-top:6px;">Owner Login</h2>
+          <p style="font-size:0.8rem; color:var(--slate-600);">Demo Sticker: <strong>RMSP1001</strong> | PIN: <strong>1111</strong></p>
+        </div>
+        <form id="owner-login-form" class="stack-sm">
+          <div class="field"><label>Sticker ID *</label><input id="own-login-id" class="input" placeholder="e.g., RMSP1001" required /></div>
+          <div class="field"><label>4-Digit Owner PIN *</label><input id="own-login-pin" type="password" maxlength="4" class="input" placeholder="4-digit PIN" required /></div>
+          <button type="submit" class="btn btn-blue btn-full">Login to Owner Dashboard</button>
+        </form>
+        <div style="text-align:center;">
+          <button type="button" class="btn btn-xs btn-light" onclick="Owner.toggleRecovery(true)">🔑 Forgot PIN? Recover via Dual OTP (Mobile + Email)</button>
+        </div>
+
+        <!-- Forgot PIN Dual OTP Recovery Box -->
+        <div id="own-recovery-box" class="stack-sm hidden" style="border-top:1px solid var(--slate-200); padding-top:12px;">
+          <h3 style="font-size:0.95rem; color:var(--navy-900);">🔑 Account PIN Recovery</h3>
+          <div class="field"><label>Registered Sticker ID, Mobile, or Email *</label><input id="rec-lookup" class="input" placeholder="e.g., RMSP1001 or email" /></div>
+          <button type="button" class="btn btn-sm btn-amber btn-full" onclick="Owner.sendRecoveryOTP()">📲 Send Recovery OTP (Mobile + Email)</button>
+          <div id="rec-verify-wrap" class="stack-sm hidden" style="background:var(--amber-50); border:1px solid #fcd34d; padding:10px; border-radius:8px;">
+            <div id="rec-demo-msg" style="font-size:0.78rem; font-weight:700;"></div>
+            <div class="grid-2">
+              <div class="field"><label>Mobile OTP *</label><input id="rec-m-otp" maxlength="6" class="input" /></div>
+              <div class="field"><label>Email OTP *</label><input id="rec-e-otp" maxlength="6" class="input" /></div>
+            </div>
+            <div class="field"><label>Set New 4-Digit PIN *</label><input id="rec-new-pin" type="password" maxlength="4" class="input" /></div>
+            <button type="button" class="btn btn-sm btn-green btn-full" onclick="Owner.resetPinWithOTP()">✅ Reset PIN &amp; Login</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-owner-dash" class="view narrow stack-md hidden">
+      <div class="card card-pad stack-md">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="badge-pill badge-active">🟢 ACTIVE VEHICLE</span>
+            <h2 id="own-dash-title" style="font-size:1.18rem; margin-top:4px;"></h2>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-xs btn-green" onclick="Modals.openQr(Owner.currentId)">⬇️ My QR</button>
+            <button type="button" class="btn btn-xs btn-light" onclick="Owner.logout()">Logout</button>
+          </div>
+        </div>
+
+        <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:10px; padding:12px; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <strong style="font-size:0.9rem;">🌙 Night / Privacy Mode</strong>
+            <div style="font-size:0.76rem; color:var(--slate-600);">Mute Wrong Parking calls; Accident &amp; Risk alerts stay 24x7 active.</div>
+          </div>
+          <input id="own-night-toggle" type="checkbox" style="width:20px; height:20px; cursor:pointer;" onchange="Owner.toggleNight(this.checked)" />
+        </div>
+
+        <form id="own-edit-form" class="stack-sm">
+          <div class="grid-2">
+            <div class="field"><label>Owner Name *</label><input id="own-e-name" class="input" required /></div>
+            <div class="field"><label>Recovery Email *</label><input id="own-e-email" type="email" class="input" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Owner Mobile *</label><input id="own-e-ophone" maxlength="10" class="input" required /></div>
+            <div class="field"><label>Family Mobile *</label><input id="own-e-fphone" maxlength="10" class="input" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>City *</label><input id="own-e-city" class="input" required /></div>
+            <div class="field"><label>State / UT *</label><select id="own-e-state" class="input js-state-select" required></select></div>
+          </div>
+          <button type="submit" class="btn btn-blue btn-full">💾 Save Updated Details</button>
+        </form>
+
+        <div>
+          <h3 style="font-size:0.92rem; margin-bottom:6px;">📍 Recent Scan &amp; Alert History</h3>
+          <div id="own-logs-list" class="stack-sm" style="max-height:200px; overflow-y:auto;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 6: FRANCHISE PARTNER PORTAL (UNIFIED VIEW + CLOUD SYNC)
+    ================================================================= -->
+    <section id="view-franchise-login" class="view narrow stack-md hidden">
+      <div class="card card-pad stack-md">
+        <div>
+          <span class="badge-pill badge-amber">🤝 AUTHORIZED FRANCHISE PARTNER</span>
+          <h2 style="font-size:1.2rem; margin-top:6px;">Franchise Partner Login</h2>
+          <p style="font-size:0.8rem; color:var(--slate-600);">Demo Partner: ID <strong>FR001</strong> | PIN: <strong>2222</strong></p>
+        </div>
+        <form id="franchise-login-form" class="stack-sm">
+          <div class="field"><label>Franchise ID *</label><input id="fr-login-id" class="input" placeholder="e.g., FR001" required /></div>
+          <div class="field"><label>Franchise PIN *</label><input id="fr-login-pin" type="password" class="input" placeholder="Enter PIN" required /></div>
+          <button type="submit" class="btn btn-amber btn-full">Unlock Franchise Portal</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-franchise" class="view stack-md hidden">
+      <div class="card card-pad" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="badge-pill badge-amber">🤝 AUTHORIZED FRANCHISE PARTNER</span>
+            <span class="badge-pill badge-active js-cloud-badge">💾 Local Mode</span>
+          </div>
+          <h2 id="fr-header-name" style="font-size:1.2rem; margin-top:4px;"></h2>
+          <p id="fr-header-meta" style="font-size:0.82rem; color:var(--slate-600);"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-blue" onclick="App.syncCloudNow()">🔄 Sync Cloud</button>
+          <button type="button" class="btn btn-sm btn-gold" onclick="Certificate.open(Franchise.currentId)">📜 View Lifetime Certificate</button>
+          <button type="button" class="btn btn-sm btn-light" onclick="Franchise.logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat-card"><span>Available QR Credits</span><strong id="fr-stat-credits" style="color:var(--amber-600);">0</strong></div>
+        <div class="stat-card"><span>My Generated QRs</span><strong id="fr-stat-gen">0</strong></div>
+        <div class="stat-card"><span>My Activated QRs</span><strong id="fr-stat-act" style="color:var(--green-600);">0</strong></div>
+      </div>
+
+      <div class="tabs-bar">
+        <button id="fr-tab-btn-gen" type="button" class="tab-btn active" onclick="Franchise.switchTab('gen')">1. Generate Blank QR</button>
+        <button id="fr-tab-btn-act" type="button" class="tab-btn" onclick="Franchise.switchTab('act')">2. Activate Customer QR</button>
+        <button id="fr-tab-btn-list" type="button" class="tab-btn" onclick="Franchise.switchTab('list')">3. My Directory (Unified)</button>
+      </div>
+
+      <!-- FRANCHISE TAB 1 -->
+      <div id="fr-tab-gen" class="stack-sm">
+        <div id="fr-gen-denied" class="perm-denied-box hidden">🔒 Permission Not Allotted by Admin: "Generate Blank QR" is disabled for your franchise.</div>
+        <div id="fr-gen-allowed" class="card card-pad stack-sm">
+          <form id="fr-gen-form" style="display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end;">
+            <div class="field" style="flex:1; min-width:160px;">
+              <label>Quantity (uses 1 credit per QR)</label>
+              <input id="fr-gen-qty" type="number" min="1" max="25" value="2" class="input" required />
+            </div>
+            <button id="fr-gen-submit" type="submit" class="btn btn-navy">⚡ Generate Blank QRs in Global Sequence</button>
+          </form>
+          <div id="fr-bulk-wrap" class="stack-sm hidden" style="margin-top:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Generated Blank Stickers</strong>
+              <button id="fr-print-sheet-btn" type="button" class="btn btn-xs btn-blue" onclick="window.print()">🖨️ Print A4 Sheet</button>
+            </div>
+            <div id="fr-bulk-grid" class="bulk-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRANCHISE TAB 2 -->
+      <div id="fr-tab-act" class="stack-sm hidden">
+        <div id="fr-act-denied" class="perm-denied-box hidden">🔒 Permission Not Allotted by Admin: "Activate Customer QR" is disabled for your franchise.</div>
+        <form id="fr-act-form" class="card card-pad stack-sm">
+          <div class="field"><label>Select Blank Sticker ID *</label><select id="fr-act-select" class="input" required></select></div>
+          <div class="grid-2">
+            <div class="field"><label>Vehicle Number *</label><input id="fr-act-vehicle" class="input" placeholder="e.g., DL 04 CA 9988" required /></div>
+            <div class="field"><label>Owner Full Name *</label><input id="fr-act-name" class="input" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Owner Mobile (10-digit) *</label><input id="fr-act-owner-phone" maxlength="10" class="input" required /></div>
+            <div class="field"><label>Family Mobile (10-digit) *</label><input id="fr-act-family-phone" maxlength="10" class="input" required /></div>
+          </div>
+          <div class="field"><label>Recovery Email *</label><input id="fr-act-email" type="email" class="input" required /></div>
+          <div class="grid-3">
+            <div class="field"><label>City *</label><input id="fr-act-city" class="input" required /></div>
+            <div class="field"><label>State / UT *</label><select id="fr-act-state" class="input js-state-select" required></select></div>
+            <div class="field"><label>Blood Group</label><select id="fr-act-blood" class="input"><option value="">Optional</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          </div>
+          <div class="field"><label>4-Digit Customer PIN *</label><input id="fr-act-pin" type="password" maxlength="4" class="input" required /></div>
+          <button type="submit" class="btn btn-green btn-full">✅ Activate Customer QR</button>
+        </form>
+      </div>
+
+      <!-- FRANCHISE TAB 3 (Unified View matching Admin Directory) -->
+      <div id="fr-tab-list" class="stack-sm hidden">
+        <div id="fr-list-denied" class="perm-denied-box hidden">🔒 Permission Not Allotted by Admin: "View Own Customer Directory" is disabled for your franchise.</div>
+        <div id="fr-list-controls" class="card card-pad" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <input id="fr-dir-search" type="text" class="input" style="flex:2; min-width:180px;" placeholder="Search #Seq, Sticker ID, Vehicle, Owner, Email..." />
+          <select id="fr-dir-sort" class="input" style="flex:1; min-width:160px;">
+            <option value="asc">Sequence &amp; Date (Oldest → Newest)</option>
+            <option value="desc">Sequence &amp; Date (Newest → Oldest)</option>
+          </select>
+        </div>
+        <div id="fr-list-wrap" class="table-wrap">
+          <table>
+            <thead><tr><th>#Seq</th><th>Sticker ID &amp; Date/Time</th><th>Status &amp; Source</th><th>Vehicle &amp; Territory</th><th>Owner &amp; Email</th><th style="text-align:right;">Actions</th></tr></thead>
+            <tbody id="fr-list-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 7: MASTER ADMIN PANEL
+    ================================================================= -->
+    <section id="view-admin-login" class="view narrow stack-md hidden">
+      <div class="card card-pad stack-md">
+        <div>
+          <span class="badge-pill badge-red">🛡️ HEAD OFFICE ACCESS ONLY</span>
+          <h2 style="font-size:1.2rem; margin-top:6px;">Master Admin Login</h2>
+          <p style="font-size:0.8rem; color:var(--slate-600);">Default PIN: <strong>1234</strong> (Change anytime in Tab 5)</p>
+        </div>
+        <form id="admin-login-form" class="stack-sm">
+          <div class="field"><label>Master Admin PIN *</label><input id="admin-pin-input" type="password" class="input" placeholder="Enter Admin PIN" required /></div>
+          <button type="submit" class="btn btn-navy btn-full">Unlock Master Admin Panel</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-admin" class="view stack-md hidden">
+      <div class="card card-pad" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h2 style="font-size:1.2rem;">🛡️ RAGHAV MADHAV SAFE PARK — Master Admin</h2>
+            <span class="badge-pill badge-active js-cloud-badge">💾 Local Mode</span>
+          </div>
+          <p style="font-size:0.82rem; color:var(--slate-600);">Head Office Control: Franchises, Lifetime Certificates, Bulk QR, Directory &amp; Audit Trail</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-blue" onclick="App.syncCloudNow()">🔄 Sync Cloud</button>
+          <button type="button" class="btn btn-sm btn-light" onclick="Admin.lock()">🔒 Lock Admin</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-card"><span>Total Stickers</span><strong id="stat-total">0</strong></div>
+        <div class="stat-card"><span>Active Vehicles</span><strong id="stat-active" style="color:var(--green-600);">0</strong></div>
+        <div class="stat-card"><span>Blank Stock</span><strong id="stat-blank" style="color:var(--amber-600);">0</strong></div>
+        <div class="stat-card"><span>Authorized Franchises</span><strong id="stat-franchises" style="color:var(--blue-600);">0</strong></div>
+      </div>
+
+      <div class="tabs-bar">
+        <button id="tab-btn-fr" type="button" class="tab-btn active" onclick="Admin.switchTab('fr')">1. Franchises &amp; Certs</button>
+        <button id="tab-btn-bulk" type="button" class="tab-btn" onclick="Admin.switchTab('bulk')">2. Bulk Blank QR</button>
+        <button id="tab-btn-spot" type="button" class="tab-btn" onclick="Admin.switchTab('spot')">3. On-Spot Activate</button>
+        <button id="tab-btn-dir" type="button" class="tab-btn" onclick="Admin.switchTab('dir')">4. Unified Directory</button>
+        <button id="tab-btn-backup" type="button" class="tab-btn" onclick="Admin.switchTab('backup')">5. Cloud, APIs &amp; Audit</button>
+      </div>
+
+      <!-- ADMIN TAB 1: FRANCHISES & LIFETIME CERTIFICATES -->
+      <div id="tab-fr" class="stack-md">
+        <form id="admin-fr-form" class="card card-pad stack-sm">
+          <h3 style="font-size:1rem;">➕ Register New Franchise &amp; Allot Permissions</h3>
+          <div class="grid-3">
+            <div class="field"><label>Franchise Business Name *</label><input id="af-name" class="input" placeholder="e.g., Jaipur Safe Park Hub" required /></div>
+            <div class="field"><label>Authorized Partner Name *</label><input id="af-partner" class="input" placeholder="Partner Full Name" required /></div>
+            <div class="field"><label>Partner Mobile *</label><input id="af-phone" maxlength="10" class="input" required /></div>
+          </div>
+          <div class="grid-4">
+            <div class="field"><label>Partner Email *</label><input id="af-email" type="email" class="input" required /></div>
+            <div class="field"><label>District / City *</label><input id="af-district" class="input" required /></div>
+            <div class="field"><label>State / UT *</label><select id="af-state" class="input js-state-select" required></select></div>
+            <div class="field"><label>Login PIN &amp; Initial Credits</label>
+              <div style="display:flex; gap:6px;">
+                <input id="af-pin" class="input" value="2222" placeholder="PIN" required />
+                <input id="af-credits" type="number" min="1" value="25" class="input" placeholder="Credits" required />
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:14px; padding:8px 10px; background:var(--slate-50); border-radius:8px; border:1px solid var(--slate-200); font-size:0.82rem; font-weight:700;">
+            <label><input id="af-p-gen" type="checkbox" checked /> Generate Blank QR</label>
+            <label><input id="af-p-act" type="checkbox" checked /> Activate Customer QR</label>
+            <label><input id="af-p-dl" type="checkbox" checked /> Download / Print Stickers</label>
+            <label><input id="af-p-dir" type="checkbox" checked /> View Own Directory</label>
+          </div>
+          <button type="submit" class="btn btn-navy">🤝 Register Franchise &amp; Issue Lifetime Certificate</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID &amp; Cert No.</th><th>Franchise &amp; Partner</th><th>Territory</th><th>Credits</th><th>Status</th><th style="text-align:right;">Actions</th></tr></thead>
+            <tbody id="admin-fr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 2: BULK BLANK QR GENERATOR -->
+      <div id="tab-bulk" class="stack-md hidden">
+        <form id="bulk-gen-form" class="card card-pad stack-sm">
+          <h3 style="font-size:1rem;">⚡ Bulk Blank QR Generator (Global Sequence)</h3>
+          <div class="grid-3">
+            <div class="field"><label>Prefix</label><input id="bulk-prefix" class="input" value="RMSP" required /></div>
+            <div class="field"><label>Next Global Number</label><input id="bulk-start" type="number" class="input" value="1003" required /></div>
+            <div class="field"><label>Quantity (1–50)</label><input id="bulk-qty" type="number" min="1" max="50" value="3" class="input" required /></div>
+          </div>
+          <button type="submit" class="btn btn-navy">⚡ Generate Printable Blank QR Batch</button>
+        </form>
+        <div id="bulk-output-wrap" class="card card-pad stack-sm hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong>Generated Batch Ready for Printing</strong>
+            <button type="button" class="btn btn-sm btn-blue" onclick="window.print()">🖨️ Print A4 Sticker Sheet</button>
+          </div>
+          <div id="bulk-print-grid" class="bulk-grid"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 3: ON-SPOT CUSTOMER ACTIVATION -->
+      <div id="tab-spot" class="stack-md hidden">
+        <form id="spot-act-form" class="card card-pad stack-sm">
+          <h3 style="font-size:1rem;">✅ On-Spot Customer Activation</h3>
+          <div class="grid-2">
+            <div class="field"><label>Pick Existing Blank Sticker</label><select id="spot-select" class="input"></select></div>
+            <div class="field"><label>Or Type Sticker ID *</label><input id="spot-id" class="input" placeholder="e.g., RMSP1002" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Vehicle Number *</label><input id="spot-vehicle" class="input" placeholder="e.g., UP 14 CD 5678" required /></div>
+            <div class="field"><label>Owner Full Name *</label><input id="spot-name" class="input" required /></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Owner Mobile *</label><input id="spot-owner-phone" maxlength="10" class="input" required /></div>
+            <div class="field"><label>Family Mobile *</label><input id="spot-family-phone" maxlength="10" class="input" required /></div>
+          </div>
+          <div class="field"><label>Recovery Email *</label><input id="spot-email" type="email" class="input" required /></div>
+          <div class="grid-3">
+            <div class="field"><label>City *</label><input id="spot-city" class="input" required /></div>
+            <div class="field"><label>State / UT *</label><select id="spot-state" class="input js-state-select" required></select></div>
+            <div class="field"><label>Blood Group</label><select id="spot-blood" class="input"><option value="">Optional</option><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select></div>
+          </div>
+          <div class="field"><label>4-Digit Customer PIN *</label><input id="spot-pin" type="password" maxlength="4" class="input" required /></div>
+          <button type="submit" class="btn btn-green btn-full">✅ Activate &amp; Open Printable QR</button>
+        </form>
+      </div>
+
+      <!-- ADMIN TAB 4: ALL-INDIA DIRECTORY (Unified Sequence & Date/Time View) -->
+      <div id="tab-dir" class="stack-sm hidden">
+        <div class="card card-pad" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+          <input id="dir-search" type="text" class="input" style="flex:2; min-width:180px;" placeholder="Search #Seq, Sticker ID, Vehicle, Owner, Email, or Source..." />
+          <select id="dir-state-filter" class="input" style="flex:1; min-width:140px;"></select>
+          <select id="dir-sort" class="input" style="flex:1; min-width:160px;">
+            <option value="asc">Sequence &amp; Date (Oldest → Newest)</option>
+            <option value="desc">Sequence &amp; Date (Newest → Oldest)</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-green" onclick="Admin.exportCSV()">📊 Export CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#Seq</th><th>Sticker ID &amp; Date/Time</th><th>Status &amp; Source</th><th>Vehicle &amp; Territory</th><th>Owner &amp; Email</th><th style="text-align:right;">Actions</th></tr></thead>
+            <tbody id="dir-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB 5: CLOUD SYNC, APIs, LOGO, BACKUP & AUDIT TRAIL -->
+      <div id="tab-backup" class="stack-md hidden">
+        <div class="grid-2">
+          <!-- APIs & Firebase Cloud Sync -->
+          <form id="settings-api-form" class="card card-pad stack-sm">
+            <h3 style="font-size:1rem;">☁️ Cloud Sync &amp; Smart Masked API Settings</h3>
+            <div class="field"><label>Base Website URL</label><input id="set-base-url" class="input" placeholder="https://rmsafepark.com" /></div>
+            <div class="grid-2">
+              <div class="field"><label>Firebase Project ID (Multi-Device Sync)</label><input id="set-fb-proj" class="input" placeholder="e.g., rmsafepark-1234" /></div>
+              <div class="field"><label>Firebase Web API Key</label><input id="set-fb-key" class="input" placeholder="AIzaSy..." /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label>Masked Call Provider</label>
+                <select id="set-masked-provider" class="input">
+                  <option>Free Direct Mode</option>
+                  <option>Plivo</option>
+                  <option>Exotel</option>
+                  <option>MyOperator</option>
+                  <option>Knowlarity</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Masked Call API URL (Leave empty for Direct Call)</label>
+                <input id="set-masked-url" class="input" placeholder="https://rmsafepark.com/.netlify/functions/make-call" />
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Auto-SMS API URL (Optional)</label><input id="set-sms-url" class="input" placeholder="Fast2SMS / MSG91 endpoint" /></div>
+              <div class="field"><label>Email OTP API URL (Optional)</label><input id="set-email-url" class="input" placeholder="Webhook / EmailJS endpoint" /></div>
+            </div>
+            <button type="submit" class="btn btn-blue btn-full">💾 Save Cloud &amp; API Configuration</button>
+          </form>
+
+          <!-- Custom Radha Madhav Logo, PIN & JSON Backup -->
+          <div class="stack-md">
+            <div class="card card-pad stack-sm">
+              <h3 style="font-size:1rem;">🪷 Custom Radha Madhav Logo Upload</h3>
+              <p style="font-size:0.78rem; color:var(--slate-600);">Upload your custom PNG/JPG Radha Madhav emblem to appear on Header, Footer, Stickers &amp; Certificates.</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <input id="logo-upload-input" type="file" accept="image/*" class="input" style="flex:1;" />
+                <button type="button" class="btn btn-xs btn-light" onclick="Admin.resetLogo()">Reset Default</button>
+              </div>
+            </div>
+
+            <div class="card card-pad stack-sm">
+              <h3 style="font-size:1rem;">💾 Database Backup, Restore &amp; Admin PIN</h3>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm btn-green" onclick="Admin.downloadJSON()">⬇️ Full JSON Backup</button>
+                <label class="btn btn-sm btn-amber" style="cursor:pointer;">⬆️ Restore JSON<input id="json-restore-input" type="file" accept=".json" class="hidden" /></label>
+              </div>
+              <form id="admin-pin-change-form" style="display:flex; gap:8px; margin-top:4px;">
+                <input id="new-admin-pin" type="password" class="input" placeholder="New Admin PIN (4–6 digits)" required />
+                <button type="submit" class="btn btn-sm btn-navy">Update PIN</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Audit Trail -->
+        <div class="card card-pad stack-sm">
+          <h3 style="font-size:1rem;">📜 Live System Audit Trail</h3>
+          <div class="table-wrap" style="max-height:240px; overflow-y:auto;">
+            <table>
+              <thead><tr><th>Time</th><th>Target</th><th>Event</th><th>Details</th></tr></thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         VIEW 8: LIFETIME FRANCHISE ALLOTMENT CERTIFICATE
+    ================================================================= -->
+    <section id="view-certificate" class="view narrow stack-md hidden">
+      <div class="cert-frame stack-sm">
+        <div class="brand-logo-box js-brand-logo" style="margin:0 auto; width:62px; height:62px;"></div>
+        <div style="font-size:0.78rem; font-weight:900; letter-spacing:1.4px; color:#b45309;">OFFICIAL FRANCHISE ALLOTMENT CERTIFICATE</div>
+        <h2 style="font-size:1.45rem; color:var(--navy-950); font-weight:900;">RAGHAV MADHAV SAFE PARK</h2>
+        <p style="font-size:0.84rem; color:var(--slate-700);">This certifies that the below partner is an <strong>Authorized Lifetime Franchise Partner</strong> for Smart Vehicle QR Safety Stickers:</p>
+        <div style="background:var(--white); border:1.5px solid #fcd34d; border-radius:10px; padding:14px; text-align:left; font-size:0.86rem; line-height:1.7;">
+          <div><strong>Certificate No:</strong> <span id="cert-no"></span></div>
+          <div><strong>Franchise ID:</strong> <span id="cert-fid"></span></div>
+          <div><strong>Business Name:</strong> <span id="cert-bname"></span></div>
+          <div><strong>Authorized Partner:</strong> <span id="cert-pname"></span></div>
+          <div><strong>Allotted Territory:</strong> <span id="cert-territory"></span></div>
+          <div><strong>Validity:</strong> <span style="color:var(--green-700); font-weight:800;">LIFETIME AUTHORIZATION</span></div>
+          <div><strong>Issued On:</strong> <span id="cert-date"></span></div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:6px;">
+          <canvas id="cert-qr-canvas" width="120" height="120" style="border:2px solid var(--navy-900); border-radius:8px; background:#fff;"></canvas>
+          <span style="font-size:0.74rem; color:var(--slate-600);">Scan QR to Verify Official Franchise Authenticity</span>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:8px;">
+          <button type="button" class="btn btn-sm btn-navy" onclick="window.print()">🖨️ Print / Save PDF</button>
+          <button type="button" class="btn btn-sm btn-light" onclick="App.showHome()">← Back</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM BRANDED FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="footer-logo-sm js-brand-logo"></span>
+      <span>RAGHAV MADHAV SAFE PARK</span>
+    </div>
+    <div style="font-size:0.78rem;">All-India Vehicle Safety &amp; Emergency Alert System • rmsafepark.com</div>
+    <div style="font-size:0.74rem; color:#94a3b8; margin-top:2px;">24x7 Support: +91-8375945838 • rmsafepark.official@gmail.com</div>
+  </footer>
+
+  <!-- =================================================================
+       MODALS
+  ================================================================= -->
+  <!-- 1. Masked Privacy Callback Modal (Triggers when Masked API is configured) -->
+  <div id="modal-callback" class="modal-overlay hidden">
+    <div class="modal-box stack-sm">
+      <div class="modal-head">
+        <h3 style="font-size:1.02rem;">🔒 Private Masked Call Bridge</h3>
+        <button type="button" class="modal-close" onclick="Modals.closeAll()">✕</button>
+      </div>
+      <p id="cb-desc" style="font-size:0.82rem; color:var(--slate-700);"></p>
+      <form id="cb-form" class="stack-sm">
+        <div class="field"><label>Your Mobile Number (10-digit) *</label><input id="cb-caller-phone" type="tel" maxlength="10" class="input" placeholder="Enter your 10-digit mobile" required /></div>
+        <div class="field"><label>Short Emergency Note (Optional)</label><input id="cb-note" class="input" placeholder="e.g., Near Gate 2, urgent help needed" /></div>
+        <button type="submit" class="btn btn-navy btn-full">🔒 Connect Masked Call</button>
+      </form>
+      <div id="cb-dispatch-box" class="stack-sm hidden" style="border-top:1px solid var(--slate-200); padding-top:10px;">
+        <div class="btn-grid-2">
+          <button id="cb-wa-dispatch" type="button" class="btn btn-sm btn-green">💬 Private WhatsApp</button>
+          <button id="cb-sms-dispatch" type="button" class="btn btn-sm btn-blue">✉️ Private SMS</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. High-Res QR Preview & Download Modal -->
+  <div id="modal-qr" class="modal-overlay hidden">
+    <div class="modal-box stack-sm" style="text-align:center;">
+      <div class="modal-head">
+        <h3 id="mqr-title" style="font-size:1.02rem;">Printable Sticker</h3>
+        <button type="button" class="modal-close" onclick="Modals.closeAll()">✕</button>
+      </div>
+      <img id="mqr-img" alt="QR Sticker Preview" style="width:100%; max-width:300px; margin:0 auto; border-radius:10px; border:2px solid var(--navy-900);" />
+      <div class="btn-grid-2">
+        <button type="button" class="btn btn-sm btn-green" onclick="StickerEngine.download(Modals.activeQrId,'png')">⬇️ PNG (1080×1400)</button>
+        <button type="button" class="btn btn-sm btn-blue" onclick="StickerEngine.download(Modals.activeQrId,'jpg')">⬇️ JPG (1080×1400)</button>
+        <button type="button" class="btn btn-sm btn-amber" onclick="StickerEngine.share(Modals.activeQrId)">📤 Share Sticker</button>
+        <button type="button" class="btn btn-sm btn-light" onclick="StickerEngine.copyLink(Modals.activeQrId)">🔗 Copy Scan Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Admin Edit Sticker Modal -->
+  <div id="modal-edit" class="modal-overlay hidden">
+    <div class="modal-box stack-sm">
+      <div class="modal-head">
+        <h3 style="font-size:1.02rem;">✏️ Edit Sticker Record</h3>
+        <button type="button" class="modal-close" onclick="Modals.closeAll()">✕</button>
+      </div>
+      <form id="edit-record-form" class="stack-sm">
+        <div class="grid-2">
+          <div class="field"><label>Sticker ID</label><input id="edit-id" class="input" readonly /></div>
+          <div class="field"><label>Status</label><select id="edit-status" class="input"><option value="active">active</option><option value="blank">blank</option></select></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Vehicle Number</label><input id="edit-vehicle" class="input" /></div>
+          <div class="field"><label>Owner Name</label><input id="edit-name" class="input" /></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Owner Phone</label><input id="edit-owner-phone" maxlength="10" class="input" /></div>
+          <div class="field"><label>Family Phone</label><input id="edit-family-phone" maxlength="10" class="input" /></div>
+        </div>
+        <div class="field"><label>Email ID</label><input id="edit-email" type="email" class="input" /></div>
+        <div class="grid-3">
+          <div class="field"><label>City</label><input id="edit-city" class="input" /></div>
+          <div class="field"><label>State / UT</label><select id="edit-state" class="input js-state-select"></select></div>
+          <div class="field"><label>Blood Group</label><input id="edit-blood" class="input" /></div>
+        </div>
+        <div class="field"><label>Owner 4-Digit PIN</label><input id="edit-pin" maxlength="4" class="input" /></div>
+        <button type="submit" class="btn btn-blue btn-full">💾 Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. 3-Step Permanent Delete Confirmation Modal -->
+  <div id="modal-delete" class="modal-overlay hidden">
+    <div class="modal-box stack-sm">
+      <div class="modal-head">
+        <h3 style="font-size:1.02rem; color:var(--red-700);">🗑️ 3-Step Permanent QR Delete</h3>
+        <button type="button" class="modal-close" onclick="Modals.closeAll()">✕</button>
+      </div>
+      <div style="background:var(--red-50); border:1px solid #fca5a5; padding:10px; border-radius:8px; font-size:0.82rem; color:var(--red-700); font-weight:700;">
+        ⚠️ Warning: Deleting Sticker <span id="del-target-id"></span> is permanent and cannot be undone.
+      </div>
+      <form id="delete-3step-form" class="stack-sm">
+        <label style="font-size:0.82rem; font-weight:700;"><input id="del-step1-chk" type="checkbox" required /> Step 1: I confirm this QR was wrongly generated and should be permanently deleted.</label>
+        <div class="field"><label>Step 2: Type Exact Sticker ID (<span id="del-target-id-2"></span>) *</label><input id="del-step2-id" class="input" required /></div>
+        <div class="field"><label>Step 3: Enter Master Admin PIN *</label><input id="del-step3-pin" type="password" class="input" required /></div>
+        <button type="submit" class="btn btn-red btn-full">🗑️ Permanently Delete QR</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Duplicate Detection Alert Modal -->
+  <div id="modal-dup" class="modal-overlay hidden">
+    <div class="modal-box stack-sm" style="text-align:center;">
+      <div style="font-size:2.4rem;">🚫</div>
+      <h3 style="font-size:1.12rem; color:var(--red-700);">Already Registered!</h3>
+      <p id="dup-msg" style="font-size:0.88rem; color:var(--slate-700);"></p>
+      <button type="button" class="btn btn-red btn-full" onclick="Modals.closeAll()">Understood — Close</button>
+    </div>
+  </div>
+
+  <!-- 6. Generic Confirm Modal -->
+  <div id="modal-confirm" class="modal-overlay hidden">
+    <div class="modal-box stack-sm">
+      <h3 id="conf-title" style="font-size:1.05rem;">Confirm Action</h3>
+      <p id="conf-desc" style="font-size:0.84rem; color:var(--slate-600);"></p>
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" class="btn btn-sm btn-light" onclick="Modals.closeAll()">Cancel</button>
+        <button id="conf-ok-btn" type="button" class="btn btn-sm btn-red">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-wrap" class="toast-wrap"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* -------------------------------------------------------------------
+      1. CONSTANTS, STATES & DEFAULT RADHA MADHAV SVG LOGO
+      ------------------------------------------------------------------- */
+      var STORAGE_KEY = "rmsp_master_db_v5";
+      var STATES = [
+        "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
+        "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh",
+        "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+        "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", "Uttar Pradesh",
+        "Uttarakhand", "West Bengal", "Andaman & Nicobar Islands", "Chandigarh",
+        "Dadra & Nagar Haveli and Daman & Diu", "Delhi (NCT)", "Jammu & Kashmir",
+        "Ladakh", "Lakshadweep", "Puducherry"
+      ];
+
+      var DEFAULT_LOGO_SVG =
+        '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="rmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0b1636"/></linearGradient></defs>' +
+          '<path d="M60 6 L108 24 V60 C108 88 86 106 60 115 C34 106 12 88 12 60 V24 Z" fill="url(#rmg)" stroke="#f59e0b" stroke-width="4"/>' +
+          '<ellipse cx="60" cy="40" rx="16" ry="22" fill="#16a34a" opacity="0.9"/>' +
+          '<ellipse cx="60" cy="38" rx="9" ry="13" fill="#2563eb"/>' +
+          '<circle cx="60" cy="37" r="4.5" fill="#fde047"/>' +
+          '<rect x="26" y="64" width="68" height="9" rx="4.5" fill="#f59e0b" transform="rotate(-12 60 68)"/>' +
+          '<circle cx="42" cy="70" r="1.8" fill="#0b1636"/><circle cx="52" cy="68" r="1.8" fill="#0b1636"/><circle cx="62" cy="66" r="1.8" fill="#0b1636"/><circle cx="72" cy="64" r="1.8" fill="#0b1636"/>' +
+          '<text x="60" y="98" text-anchor="middle" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="18" letter-spacing="1">RM</text>' +
+        '</svg>';
+
+      function $(id) { return document.getElementById(id); }
+      function cleanId(v) { return String(v || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ""); }
+      function digits10(v) { var d = String(v || "").replace(/\D/g, ""); return d.length > 10 ? d.slice(-10) : d; }
+      function phone91(v) { var d = digits10(v); return d ? "91" + d : ""; }
+      function normEmail(v) { return String(v || "").trim().toLowerCase(); }
+      function esc(s) { return String(s || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+      function fmtTime(iso) {
+        if (!iso) return "—";
+        try { return new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+        catch (e) { return iso; }
+      }
+
+      function showToast(msg, type) {
+        var wrap = $("toast-wrap");
+        var el = document.createElement("div");
+        el.className = "toast toast-" + (type || "info");
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 3600);
+      }
+
+      function copyText(text, successMsg) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(successMsg || "Copied!", "success");
+        } catch (e) {
+          showToast("Unable to copy automatically.", "warning");
+        }
+      }
+
+      function applyBrandLogos() {
+        var custom = db && db.config && db.config.customLogo;
+        var html = custom ? ('<img src="' + custom + '" alt="Radha Madhav Safe Park Logo" />') : DEFAULT_LOGO_SVG;
+        document.querySelectorAll(".js-brand-logo").forEach(function (box) { box.innerHTML = html; });
+      }
+
+      function populateStates() {
+        var opts = '<option value="">Select State / UT</option>' + STATES.map(function (st) { return '<option value="' + esc(st) + '">' + esc(st) + '</option>'; }).join("");
+        document.querySelectorAll(".js-state-select").forEach(function (sel) { sel.innerHTML = opts; });
+        if ($("dir-state-filter")) {
+          $("dir-state-filter").innerHTML = '<option value="all">All States &amp; UTs</option>' + STATES.map(function (st) { return '<option value="' + esc(st) + '">' + esc(st) + '</option>'; }).join("");
+        }
+      }
+
+      /* -------------------------------------------------------------------
+      2. DATABASE, GLOBAL SEQUENCE & DUPLICATE CHECK
+      ------------------------------------------------------------------- */
+      function createDefaultDB() {
+        var t1 = new Date(Date.now() - 120000).toISOString();
+        var t2 = new Date(Date.now() - 60000).toISOString();
+        return {
+          adminPin: "1234",
+          lastSeq: 2,
+          config: {
+            baseUrl: "https://rmsafepark.com",
+            maskedProvider: "Free Direct Mode",
+            maskedCallApiUrl: "",
+            smsApiUrl: "",
+            emailOtpApiUrl: "",
+            firebaseProjectId: "",
+            firebaseApiKey: "",
+            customLogo: ""
+          },
+          franchises: {
+            "FR001": {
+              id: "FR001",
+              certNo: "RMSP-FR-2026-001",
+              name: "Delhi NCR Auto Safety Hub",
+              partnerName: "Devender Kumar",
+              state: "Delhi (NCT)",
+              district: "Central Delhi",
+              phone: "9876500001",
+              email: "fr001@rmsafepark.com",
+              pin: "2222",
+              credits: 25,
+              status: "active",
+              permissions: { gen: true, act: true, dl: true, dir: true },
+              createdAt: t1
+            }
+          },
+          stickers: {
+            "RMSP1001": {
+              seqNo: 1,
+              id: "RMSP1001",
+              status: "active",
+              vehicle: "UP 14 AB 1234",
+              ownerName: "Rahul Sharma",
+              email: "rahul.demo@rmsafepark.com",
+              city: "Ghaziabad",
+              state: "Uttar Pradesh",
+              ownerPhone: "9876543210",
+              familyPhone: "9811223344",
+              bloodGroup: "O+",
+              pin: "1111",
+              nightMode: false,
+              franchiseId: "FR001",
+              createdBy: "Franchise (FR001)",
+              activatedBy: "Franchise (FR001)",
+              createdAt: t1,
+              activatedAt: t1
+            },
+            "RMSP1002": {
+              seqNo: 2,
+              id: "RMSP1002",
+              status: "blank",
+              vehicle: "",
+              ownerName: "",
+              email: "",
+              city: "",
+              state: "",
+              ownerPhone: "",
+              familyPhone: "",
+              bloodGroup: "",
+              pin: "",
+              nightMode: false,
+              franchiseId: "FR001",
+              createdBy: "Franchise (FR001)",
+              activatedBy: "",
+              createdAt: t2,
+              activatedAt: ""
+            }
+          },
+          logs: [
+            { stickerId: "RMSP1001", type: "System Initialized", detail: "Pre-seeded active demo sticker & FR001 franchise", time: t1 }
+          ]
+        };
+      }
+
+      var db = null;
+
+      function normalizeSequence(p) {
+        var list = Object.keys(p.stickers || {}).map(function (k) { return p.stickers[k]; });
+        list.sort(function (a, b) {
+          var ta = new Date(a.createdAt || 0).getTime(), tb = new Date(b.createdAt || 0).getTime();
+          return ta !== tb ? ta - tb : String(a.id).localeCompare(String(b.id));
+        });
+        var maxSeq = parseInt(p.lastSeq, 10) || 0;
+        list.forEach(function (s, idx) {
+          if (!s.seqNo) { maxSeq = Math.max(maxSeq, idx + 1); s.seqNo = maxSeq; }
+          else if (s.seqNo > maxSeq) { maxSeq = s.seqNo; }
+          if (!s.createdBy) s.createdBy = s.franchiseId ? ("Franchise (" + s.franchiseId + ")") : "Admin HQ";
+          if (s.status === "active" && !s.activatedAt) s.activatedAt = s.createdAt || new Date().toISOString();
+          if (s.status === "active" && !s.activatedBy) s.activatedBy = s.createdBy;
+        });
+        p.lastSeq = maxSeq;
+        return p;
+      }
+
+      function loadDB() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && p.stickers) {
+              if (!p.adminPin) p.adminPin = "1234";
+              if (!p.config) p.config = createDefaultDB().config;
+              if (!p.franchises) p.franchises = createDefaultDB().franchises;
+              if (!Array.isArray(p.logs)) p.logs = [];
+              return normalizeSequence(p);
+            }
+          }
+        } catch (e) {}
+        var fresh = createDefaultDB();
+        saveDB(fresh, true);
+        return fresh;
+      }
+
+      function saveDB(data, skipCloudPush) {
+        db = data || db;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+        if (!skipCloudPush) fbPushFullDB();
+      }
+
+      function logEvent(stickerId, type, detail) {
+        db.logs.unshift({ stickerId: stickerId, type: type, detail: detail, time: new Date().toISOString() });
+        if (db.logs.length > 200) db.logs.length = 200;
+        saveDB();
+      }
+
+      function getNextGlobalNumber() {
+        var max = 1002;
+        Object.keys(db.stickers).forEach(function (k) {
+          var m = k.match(/(\d+)$/);
+          if (m) { var n = parseInt(m[1], 10); if (n > max) max = n; }
+        });
+        return max + 1;
+      }
+
+      function getNextId(prefix) {
+        var pre = cleanId(prefix) || "RMSP";
+        return pre + getNextGlobalNumber();
+      }
+
+      function getNextSeqNo() {
+        var maxSeq = parseInt(db.lastSeq, 10) || 0;
+        Object.keys(db.stickers).forEach(function (k) {
+          var sq = parseInt(db.stickers[k].seqNo, 10) || 0;
+          if (sq > maxSeq) maxSeq = sq;
+        });
+        db.lastSeq = maxSeq + 1;
+        return db.lastSeq;
+      }
+
+      function getNextFranchiseId() {
+        var max = 1;
+        Object.keys(db.franchises).forEach(function (k) {
+          var m = k.match(/(\d+)$/);
+          if (m) { var n = parseInt(m[1], 10); if (n > max) max = n; }
+        });
+        return "FR" + String(max + 1).padStart(3, "0");
+      }
+
+      function checkDuplicateRecord(vehicle, ownerPhone, email, excludeId) {
+        var vNorm = String(vehicle || "").trim().toUpperCase().replace(/\s+/g, "");
+        var pNorm = digits10(ownerPhone);
+        var eNorm = normEmail(email);
+        var exId = cleanId(excludeId);
+        var keys = Object.keys(db.stickers);
+        for (var i = 0; i < keys.length; i++) {
+          var s = db.stickers[keys[i]];
+          if (!s || s.status !== "active" || cleanId(s.id) === exId) continue;
+          var sv = String(s.vehicle || "").trim().toUpperCase().replace(/\s+/g, "");
+          if (vNorm && sv && sv === vNorm) {
+            Modals.openDup("Vehicle Number (" + vehicle + ") is already registered under Sticker ID " + s.id + ".");
+            return true;
+          }
+          if (pNorm && digits10(s.ownerPhone) === pNorm) {
+            Modals.openDup("Owner Mobile (+91-" + pNorm + ") is already registered under Sticker ID " + s.id + ".");
+            return true;
+          }
+          if (eNorm && normEmail(s.email) === eNorm) {
+            Modals.openDup("Email ID (" + eNorm + ") is already registered under Sticker ID " + s.id + ".");
+            return true;
+          }
+        }
+        return false;
+      }
+
+      /* -------------------------------------------------------------------
+      3. FULL MULTI-DEVICE FIREBASE FIRESTORE CLOUD SYNC
+      ------------------------------------------------------------------- */
+      function hasCloudConfig() {
+        return Boolean(db && db.config && (db.config.firebaseProjectId || "").trim() && (db.config.firebaseApiKey || "").trim());
+      }
+
+      function updateCloudBadges(statusText) {
+        var txt = statusText || (hasCloudConfig() ? "☁️ Cloud Sync Live" : "💾 Local Mode (Add Firebase in Tab 5)");
+        document.querySelectorAll(".js-cloud-badge").forEach(function (el) {
+          el.textContent = txt;
+          el.className = "badge-pill js-cloud-badge " + (hasCloudConfig() ? "badge-active" : "badge-blank");
+        });
+      }
+
+      function fbPushFullDB() {
+        if (!hasCloudConfig()) return;
+        var pid = db.config.firebaseProjectId.trim(), key = db.config.firebaseApiKey.trim();
+        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/rmsp_sync/master?key=" + encodeURIComponent(key);
+        var payload = {
+          fields: {
+            json: { stringValue: JSON.stringify(db) },
+            updatedAt: { stringValue: new Date().toISOString() }
+          }
+        };
+        fetch(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+          .then(function (r) { if (r.ok) updateCloudBadges("☁️ Cloud Synced"); })
+          .catch(function () {});
+      }
+
+      function fbPullFullDB(notify) {
+        if (!hasCloudConfig()) {
+          updateCloudBadges();
+          if (notify) showToast("Add Firebase Project ID & API Key in Admin Tab 5 for multi-device Cloud Sync.", "warning");
+          return Promise.resolve(false);
+        }
+        var pid = db.config.firebaseProjectId.trim(), key = db.config.firebaseApiKey.trim();
+        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/rmsp_sync/master?key=" + encodeURIComponent(key);
+        updateCloudBadges("🔄 Syncing Cloud...");
+        return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+          if (doc && doc.fields && doc.fields.json && doc.fields.json.stringValue) {
+            var cloudDB = JSON.parse(doc.fields.json.stringValue);
+            if (cloudDB && cloudDB.stickers) {
+              cloudDB.config = Object.assign({}, db.config, cloudDB.config || {});
+              if (!cloudDB.config.firebaseProjectId) cloudDB.config.firebaseProjectId = pid;
+              if (!cloudDB.config.firebaseApiKey) cloudDB.config.firebaseApiKey = key;
+              db = normalizeSequence(cloudDB);
+              saveDB(db, true);
+              applyBrandLogos();
+              updateCloudBadges("☁️ Cloud Synced");
+              if (notify) showToast("Database synced across devices from Cloud!", "success");
+              return true;
+            }
+          }
+          fbPushFullDB();
+          updateCloudBadges("☁️ Cloud Synced");
+          if (notify) showToast("Cloud initialized with current database!", "success");
+          return true;
+        }).catch(function () {
+          updateCloudBadges("⚠️ Cloud Offline");
+          if (notify) showToast("Cloud sync failed. Check Firebase keys/rules.", "error");
+          return false;
+        });
+      }
+
+      function fbSyncSticker(sticker) {
+        if (!hasCloudConfig() || !sticker || !sticker.id) return;
+        var pid = db.config.firebaseProjectId.trim(), key = db.config.firebaseApiKey.trim();
+        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/stickers/" + encodeURIComponent(sticker.id) + "?key=" + encodeURIComponent(key);
+        var fields = {};
+        Object.keys(sticker).forEach(function (k) {
+          var v = sticker[k];
+          fields[k] = typeof v === "boolean" ? { booleanValue: v } : (typeof v === "number" ? { integerValue: String(v) } : { stringValue: String(v || "") });
+        });
+        fetch(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: fields }) }).catch(function () {});
+        fbPushFullDB();
+      }
+
+      function fbFetchSticker(id) {
+        if (!hasCloudConfig()) return Promise.resolve(null);
+        var pid = db.config.firebaseProjectId.trim(), key = db.config.firebaseApiKey.trim();
+        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/stickers/" + encodeURIComponent(id) + "?key=" + encodeURIComponent(key);
+        return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+          if (!doc || !doc.fields) return null;
+          var obj = {};
+          Object.keys(doc.fields).forEach(function (k) {
+            var f = doc.fields[k];
+            obj[k] = f.booleanValue !== undefined ? f.booleanValue : (f.integerValue !== undefined ? parseInt(f.integerValue, 10) : (f.stringValue || ""));
+          });
+          return obj;
+        }).catch(function () { return null; });
+      }
+
+      /* -------------------------------------------------------------------
+      4. 100% SCANNABLE ISO QR & 1080x1400 PRINTABLE STICKER ENGINE
+      ------------------------------------------------------------------- */
+      function encodeCompact(s) {
+        try {
+          var obj = { i: s.id, v: s.vehicle, o: s.ownerName, op: s.ownerPhone, fp: s.familyPhone, bg: s.bloodGroup || "", st: s.state || "", nm: s.nightMode ? 1 : 0 };
+          return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+        } catch (e) { return ""; }
+      }
+
+      function decodeCompact(str) {
+        try {
+          var b64 = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+          while (b64.length % 4) b64 += "=";
+          var o = JSON.parse(decodeURIComponent(escape(atob(b64))));
+          if (!o || !o.i) return null;
+          return { id: cleanId(o.i), status: "active", vehicle: o.v || "", ownerName: o.o || "Vehicle Owner", ownerPhone: o.op || "", familyPhone: o.fp || o.op || "", bloodGroup: o.bg || "", state: o.st || "India", nightMode: Boolean(o.nm) };
+        } catch (e) { return null; }
+      }
+
+      function getScanUrl(id) {
+        var base = (db && db.config && db.config.baseUrl ? db.config.baseUrl : "https://rmsafepark.com").replace(/\/$/, "");
+        var s = db.stickers[id];
+        if (s && s.status === "active" && !hasCloudConfig()) {
+          return base + "/?id=" + encodeURIComponent(id) + "&d=" + encodeURIComponent(encodeCompact(s));
+        }
+        return base + "/?id=" + encodeURIComponent(id);
+      }
+
+      function drawIsoQR(ctx, text, x, y, size) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(x, y, size, size);
+        if (typeof window.qrcode === "function") {
+          var qr = window.qrcode(0, "M");
+          qr.addData(text);
+          qr.make();
+          var count = qr.getModuleCount();
+          var quiet = 4;
+          var total = count + quiet * 2;
+          var cell = size / total;
+          ctx.fillStyle = "#000000";
+          for (var r = 0; r < count; r++) {
+            for (var c = 0; c < count; c++) {
+              if (qr.isDark(r, c)) {
+                ctx.fillRect(Math.floor(x + (c + quiet) * cell), Math.floor(y + (r + quiet) * cell), Math.ceil(cell), Math.ceil(cell));
+              }
+            }
+          }
+        } else {
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 20px Arial";
+          ctx.textAlign = "center";
+          ctx.fillText("QR Library Offline", x + size / 2, y + size / 2);
+        }
+      }
+
+      var StickerEngine = {
+        renderCanvas: function (id, cb) {
+          var s = db.stickers[id] || { id: id, status: "blank" };
+          var canvas = document.createElement("canvas");
+          canvas.width = 1080;
+          canvas.height = 1400;
+          var ctx = canvas.getContext("2d");
+
+          // Background & Border
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, 1080, 1400);
+          ctx.strokeStyle = "#11224e";
+          ctx.lineWidth = 22;
+          ctx.strokeRect(24, 24, 1032, 1352);
+
+          // Top Tricolour Stripe
+          ctx.fillStyle = "#ff9933"; ctx.fillRect(35, 35, 337, 16);
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(372, 35, 336, 16);
+          ctx.fillStyle = "#138808"; ctx.fillRect(708, 35, 337, 16);
+
+          // Top Navy Header
+          ctx.fillStyle = "#11224e";
+          ctx.fillRect(35, 51, 1010, 210);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 50px Inter, Arial, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("RAGHAV MADHAV SAFE PARK", 540, 145);
+          ctx.fillStyle = "#fde047";
+          ctx.font = "700 28px Inter, Arial, sans-serif";
+          ctx.fillText("SCAN FOR EMERGENCY & PARKING ALERT", 540, 200);
+
+          // Alert Icons Strip
+          ctx.fillStyle = "#dc2626";
+          ctx.font = "800 30px Inter, Arial, sans-serif";
+          ctx.fillText("ACCIDENT  •  PARKING  •  TOWING  •  FIRE / RISK", 540, 325);
+
+          // 100% Scannable QR Box with 4-Module Quiet Zone
+          var url = getScanUrl(id);
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 6;
+          ctx.strokeRect(200, 365, 680, 680);
+          drawIsoQR(ctx, url, 210, 375, 660);
+
+          // Vehicle / ID Badge
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "900 44px Inter, Arial, sans-serif";
+          ctx.fillText(s.status === "active" && s.vehicle ? s.vehicle : ("STICKER ID: " + id), 540, 1125);
+          ctx.fillStyle = "#475569";
+          ctx.font = "700 26px Inter, Arial, sans-serif";
+          ctx.fillText("ID: " + id + "  |  Seq #" + String(s.seqNo || 0).padStart(3, "0"), 540, 1175);
+
+          // Bottom Footer
+          ctx.fillStyle = "#11224e";
+          ctx.fillRect(35, 1225, 1010, 140);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "800 32px Inter, Arial, sans-serif";
+          ctx.fillText("RAGHAV MADHAV SAFE PARK", 540, 1285);
+          ctx.fillStyle = "#fde047";
+          ctx.font = "600 24px Inter, Arial, sans-serif";
+          ctx.fillText("rmsafepark.com  •  24x7 Support: +91-8375945838", 540, 1330);
+
+          cb(canvas);
+        },
+        previewIntoImg: function (id, imgEl) {
+          StickerEngine.renderCanvas(id, function (c) { imgEl.src = c.toDataURL("image/png"); });
+        },
+        download: function (id, fmt) {
+          StickerEngine.renderCanvas(id, function (c) {
+            var mime = fmt === "jpg" ? "image/jpeg" : "image/png";
+            var a = document.createElement("a");
+            a.download = "RMSafePark_" + id + "." + (fmt === "jpg" ? "jpg" : "png");
+            a.href = c.toDataURL(mime, 0.96);
+            a.click();
+            showToast("Downloaded " + id + " (" + fmt.toUpperCase() + ")", "success");
+          });
+        },
+        share: function (id) {
+          var url = getScanUrl(id);
+          if (navigator.share) {
+            navigator.share({ title: "RAGHAV MADHAV SAFE PARK — " + id, text: "Emergency QR Sticker " + id, url: url }).catch(function () {});
+          } else {
+            copyText(url, "Scan link copied for WhatsApp / sharing!");
+          }
+        },
+        copyLink: function (id) { copyText(getScanUrl(id), "QR Scan URL copied!"); }
+      };
+
+      /* -------------------------------------------------------------------
+      5. GPS, SMS, WHATSAPP & SMART HYBRID EMERGENCY DISPATCHER
+      ------------------------------------------------------------------- */
+      var activeEmergencySticker = null;
+      var activeCbContext = null;
+      var latestGpsLink = "";
+      var lastAlertTs = 0;
+
+      function captureGPS(forceToast) {
+        var el = $("em-gps-status");
+        if (!navigator.geolocation) {
+          if (el) el.textContent = "GPS unavailable on this browser (Alerts still work).";
+          return;
+        }
+        if (el) el.textContent = "Fetching live GPS coordinates...";
+        navigator.geolocation.getCurrentPosition(
+          function (pos) {
+            latestGpsLink = "https://maps.google.com/?q=" + pos.coords.latitude.toFixed(6) + "," + pos.coords.longitude.toFixed(6);
+            if (el) el.textContent = "GPS Locked: " + pos.coords.latitude.toFixed(4) + ", " + pos.coords.longitude.toFixed(4);
+            if (forceToast) showToast("Live GPS Location updated!", "success");
+          },
+          function () {
+            if (el) el.textContent = "GPS permission skipped — alerts will send without coordinates.";
+            if (forceToast) showToast("Please allow Location in browser settings for GPS.", "warning");
+          },
+          { enableHighAccuracy: true, timeout: 4500, maximumAge: 60000 }
+        );
+      }
+
+      function buildPlainAlertText(baseText) {
+        return latestGpsLink ? (baseText + " Live Location: " + latestGpsLink) : baseText;
+      }
+
+      function dispatchWA(targetPhone10, baseText, stickerId, label) {
+        var now = Date.now();
+        if (now - lastAlertTs < 3000) { showToast("Please wait a moment before resending.", "warning"); return; }
+        lastAlertTs = now;
+        var text = buildPlainAlertText(baseText);
+        logEvent(stickerId, label, "WhatsApp Alert triggered");
+        window.open("https://wa.me/" + phone91(targetPhone10) + "?text=" + encodeURIComponent(text), "_blank");
+      }
+
+      function dispatchSMS(targetPhone10, baseText, stickerId, label) {
+        var text = buildPlainAlertText(baseText);
+        logEvent(stickerId, label, "SMS Alert triggered");
+        var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        var sep = isIOS ? "&body=" : "?body=";
+        window.location.href = "sms:+" + phone91(targetPhone10) + sep + encodeURIComponent(text);
+      }
+
+      function openPrivacyCall(s, who, targetPhone10, alertType) {
+        activeCbContext = { s: s, who: who, targetPhone10: targetPhone10, alertType: alertType };
+        $("cb-desc").textContent = "Connecting Masked Call to " + who + " for Vehicle " + (s.vehicle || s.id) + " via " + (db.config.maskedProvider || "Masked Bridge") + ". Numbers remain hidden.";
+        $("cb-caller-phone").value = "";
+        $("cb-note").value = "";
+        $("cb-dispatch-box").classList.add("hidden");
+        Modals.open("modal-callback");
+      }
+
+      window.handleEmergencyAction = function (moduleType, actionType) {
+        var s = window.CURRENT_VEHICLE || activeEmergencySticker;
+        if (!s) { showToast("No active vehicle loaded.", "error"); return; }
+
+        var vNo = s.vehicle || s.id;
+        var oP = digits10(s.ownerPhone);
+        var fP = digits10(s.familyPhone) || oP;
+        var hasMaskedApi = Boolean(db && db.config && (db.config.maskedCallApiUrl || "").trim());
+
+        if (moduleType === "parking" && actionType === "call_owner" && s.nightMode) {
+          showToast("Night Privacy Mode is ON. Use WhatsApp or SMS Alert.", "warning");
+          return;
+        }
+
+        var meta = {
+          accident: {
+            label: "Accident / Medical Emergency",
+            waPhone: fP,
+            smsPhone: fP,
+            text: "URGENT ACCIDENT ALERT for Vehicle " + vNo + " (" + s.id + "). Please respond immediately. - RAGHAV MADHAV SAFE PARK"
+          },
+          parking: {
+            label: "Wrong Parking Issue",
+            waPhone: oP,
+            smsPhone: oP,
+            text: "Parking Alert: Your vehicle " + vNo + " (" + s.id + ") is blocking the way. Please move it. - RAGHAV MADHAV SAFE PARK"
+          },
+          towing: {
+            label: "Towing / Traffic Police Alert",
+            waPhone: oP,
+            smsPhone: oP,
+            text: "URGENT TOWING ALERT: Traffic crane is near your vehicle " + vNo + " (" + s.id + "). Reach immediately. - RAGHAV MADHAV SAFE PARK"
+          },
+          risk: {
+            label: "Vehicle Risk (Fire / Theft / Damage)",
+            waPhone: oP,
+            smsPhone: fP,
+            text: "URGENT VEHICLE RISK ALERT: Fire/theft/damage noticed near vehicle " + vNo + " (" + s.id + "). Check immediately. - RAGHAV MADHAV SAFE PARK"
+          }
+        }[moduleType];
+
+        if (!meta) return;
+
+        if (actionType === "call_owner") {
+          if (hasMaskedApi) {
+            openPrivacyCall(s, "Vehicle Owner", oP, meta.label);
+          } else {
+            logEvent(s.id, meta.label, "Direct Call initiated to Vehicle Owner");
+            window.location.href = "tel:+" + phone91(oP);
+          }
+        } else if (actionType === "call_family") {
+          if (hasMaskedApi) {
+            openPrivacyCall(s, "Family Member", fP, meta.label);
+          } else {
+            logEvent(s.id, meta.label, "Direct Call initiated to Family Member");
+            window.location.href = "tel:+" + phone91(fP);
+          }
+        } else if (actionType === "wa") {
+          dispatchWA(meta.waPhone, meta.text, s.id, meta.label);
+        } else if (actionType === "sms") {
+          dispatchSMS(meta.smsPhone, meta.text, s.id, meta.label);
+        } else if (actionType === "copy") {
+          copyText(buildPlainAlertText(meta.text), "Complete Emergency Alert + GPS copied!");
+        }
+      };
+
+      /* -------------------------------------------------------------------
+      6. VIEW ROUTING & PUBLIC SCREENS
+      ------------------------------------------------------------------- */
+      function switchView(id) {
+        document.querySelectorAll(".view").forEach(function (v) { v.classList.add("hidden"); });
+        var target = $(id);
+        if (target) target.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderEmergencyView(s) {
+        window.CURRENT_VEHICLE = s;
+        activeEmergencySticker = s;
+        switchView("view-emergency");
+        var hasMaskedApi = Boolean(db && db.config && (db.config.maskedCallApiUrl || "").trim());
+
+        $("em-mode-badge").textContent = hasMaskedApi
+          ? ("🔒 Masked Privacy Shield Active (" + (db.config.maskedProvider || "API") + ")")
+          : "📞 Direct Emergency Mode • Auto-Masked Ready";
+
+        document.querySelectorAll(".js-call-owner-btn").forEach(function (btn) {
+          btn.textContent = hasMaskedApi ? "🔒 Masked Call Owner" : "📞 Call Owner";
+        });
+        document.querySelectorAll(".js-call-family-btn").forEach(function (btn) {
+          btn.textContent = hasMaskedApi ? "🔒 Masked Call Family" : "📞 Call Family";
+        });
+
+        $("em-plate").textContent = s.vehicle || "VEHICLE";
+        $("em-owner-name").textContent = "👤 " + (s.ownerName || "Vehicle Owner");
+        $("em-state").textContent = "📍 " + (s.state || "India");
+        $("em-id-chip").textContent = "ID: " + s.id;
+        if (s.bloodGroup) { $("em-blood").textContent = "🩸 Blood: " + s.bloodGroup; $("em-blood").classList.remove("hidden"); }
+        else { $("em-blood").classList.add("hidden"); }
+        captureGPS(false);
+
+        var parkBtn = $("btn-park-owner");
+        if (s.nightMode) {
+          $("em-night-notice").classList.remove("hidden");
+          parkBtn.disabled = true; parkBtn.textContent = "🌙 Voice Muted";
+        } else {
+          $("em-night-notice").classList.add("hidden");
+          parkBtn.disabled = false; parkBtn.textContent = hasMaskedApi ? "🔒 Masked Call Owner" : "📞 Call Owner";
+        }
+        $("em-owner-link").onclick = function () { App.showOwnerPortal(s.id); };
+        logEvent(s.id, "QR Scanned", "Opened Public Emergency Alert Page");
+      }
+
+      function renderBlankView(id) {
+        $("ba-title-id").textContent = id;
+        $("blank-activate-form").dataset.id = id;
+        $("blank-activate-form").reset();
+        switchView("view-blank");
+      }
+
+      var App = {
+        showHome: function () {
+          switchView("view-home");
+          try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+        },
+        syncCloudNow: function () {
+          fbPullFullDB(true).then(function () {
+            if (Admin.unlocked) Admin.refresh();
+            if (Franchise.currentId) Franchise.refresh();
+            if (Owner.currentId) Owner.renderDashboard();
+          });
+        },
+        openSticker: function (rawId, encodedD) {
+          var id = cleanId(rawId);
+          if (!id) { showToast("Enter a valid Sticker ID.", "error"); return; }
+          if (encodedD) {
+            var dec = decodeCompact(encodedD);
+            if (dec && dec.status === "active") {
+              if (!db.stickers[id]) { db.stickers[id] = dec; saveDB(db, true); }
+              renderEmergencyView(dec);
+              return;
+            }
+          }
+          var local = db.stickers[id];
+          if (local && local.status === "active") {
+            renderEmergencyView(local);
+            return;
+          }
+          if (hasCloudConfig()) {
+            fbFetchSticker(id).then(function (remote) {
+              if (remote && remote.status === "active") {
+                db.stickers[id] = remote;
+                saveDB(db, true);
+                renderEmergencyView(remote);
+              } else {
+                renderBlankView(id);
+              }
+            });
+          } else {
+            renderBlankView(id);
+          }
+        },
+        showSelfReg: function () { SelfReg.reset(); switchView("view-selfreg"); },
+        showOwnerPortal: function (prefillId) {
+          if (Owner.currentId && (!prefillId || Owner.currentId === prefillId)) {
+            switchView("view-owner-dash");
+            Owner.renderDashboard();
+          } else {
+            if (prefillId) $("own-login-id").value = prefillId;
+            Owner.toggleRecovery(false);
+            switchView("view-owner-login");
+          }
+        },
+        showFranchisePortal: function () {
+          if (Franchise.currentId) {
+            switchView("view-franchise");
+            Franchise.refresh();
+            fbPullFullDB(false).then(function () { if (Franchise.currentId) Franchise.refresh(); });
+          } else { switchView("view-franchise-login"); }
+        },
+        showAdminPortal: function () {
+          if (Admin.unlocked) {
+            switchView("view-admin");
+            Admin.refresh();
+            fbPullFullDB(false).then(function () { if (Admin.unlocked) Admin.refresh(); });
+          } else { switchView("view-admin-login"); }
+        },
+        captureGPS: captureGPS,
+        logNational: function (lbl) { if (activeEmergencySticker) logEvent(activeEmergencySticker.id, "National Helpline", "Dialed " + lbl); }
+      };
+
+      /* -------------------------------------------------------------------
+      7. SELF-REGISTRATION (DUAL OTP) & OWNER PORTAL + RECOVERY
+      ------------------------------------------------------------------- */
+      var SelfReg = {
+        phone: "", email: "", mOtp: "", eOtp: "", verified: false,
+        reset: function () {
+          SelfReg.verified = false;
+          $("reg-phone").value = ""; $("reg-email").value = "";
+          $("reg-otp-box").classList.add("hidden");
+          $("reg-step-2").reset();
+          SelfReg.setStep(1);
+        },
+        setStep: function (n) {
+          [1, 2, 3].forEach(function (i) {
+            $("reg-step-" + i).classList.toggle("hidden", i !== n);
+            $("reg-ind-" + i).className = "badge-pill " + (i <= n ? "badge-blue" : "badge-blank");
+          });
+        },
+        sendDualOTP: function () {
+          var p = digits10($("reg-phone").value), em = normEmail($("reg-email").value);
+          if (p.length !== 10 || em.indexOf("@") < 1) { showToast("Enter valid 10-digit mobile and email ID.", "error"); return; }
+          if (checkDuplicateRecord("", p, em, "")) return;
+          SelfReg.phone = p; SelfReg.email = em;
+          SelfReg.mOtp = String(Math.floor(100000 + Math.random() * 900000));
+          SelfReg.eOtp = String(Math.floor(100000 + Math.random() * 900000));
+          $("reg-demo-otp-msg").textContent = "Testing Mode Dual OTP — Mobile OTP: " + SelfReg.mOtp + " | Email OTP: " + SelfReg.eOtp;
+          $("reg-otp-box").classList.remove("hidden");
+          showToast("Dual OTP sent to Mobile & Email!", "success");
+        },
+        verifyDualOTP: function () {
+          if ($("reg-mobile-otp").value.trim() !== SelfReg.mOtp || $("reg-email-otp").value.trim() !== SelfReg.eOtp) {
+            showToast("Incorrect Mobile or Email OTP.", "error"); return;
+          }
+          SelfReg.verified = true;
+          SelfReg.setStep(2);
+          showToast("Dual OTP Verified! Enter vehicle details.", "success");
+        }
+      };
+
+      var Owner = {
+        currentId: null, recId: "", recMOtp: "", recEOtp: "",
+        logout: function () { Owner.currentId = null; switchView("view-owner-login"); showToast("Logged out.", "info"); },
+        toggleRecovery: function (show) {
+          $("own-recovery-box").classList.toggle("hidden", !show);
+          $("rec-verify-wrap").classList.add("hidden");
+        },
+        sendRecoveryOTP: function () {
+          var q = ($("rec-lookup").value || "").trim().toLowerCase();
+          var found = Object.keys(db.stickers).map(function (k) { return db.stickers[k]; }).find(function (s) {
+            return s.status === "active" && (s.id.toLowerCase() === q || digits10(s.ownerPhone) === digits10(q) || normEmail(s.email) === q);
+          });
+          if (!found) { showToast("No active sticker found matching that ID/Mobile/Email.", "error"); return; }
+          Owner.recId = found.id;
+          Owner.recMOtp = String(Math.floor(100000 + Math.random() * 900000));
+          Owner.recEOtp = String(Math.floor(100000 + Math.random() * 900000));
+          $("rec-demo-msg").textContent = "Sticker " + found.id + " — Mobile OTP: " + Owner.recMOtp + " | Email OTP: " + Owner.recEOtp;
+          $("rec-verify-wrap").classList.remove("hidden");
+          showToast("Recovery Dual OTP sent!", "success");
+        },
+        resetPinWithOTP: function () {
+          var np = String($("rec-new-pin").value || "").replace(/\D/g, "");
+          if ($("rec-m-otp").value.trim() !== Owner.recMOtp || $("rec-e-otp").value.trim() !== Owner.recEOtp || np.length !== 4) {
+            showToast("Check both OTPs and enter a 4-digit new PIN.", "error"); return;
+          }
+          var s = db.stickers[Owner.recId];
+          if (!s) return;
+          s.pin = np;
+          saveDB(); fbSyncSticker(s);
+          logEvent(s.id, "PIN Recovered", "Owner reset PIN via Dual OTP");
+          Owner.currentId = s.id;
+          switchView("view-owner-dash");
+          Owner.renderDashboard();
+          showToast("PIN updated & logged in!", "success");
+        },
+        renderDashboard: function () {
+          var s = db.stickers[Owner.currentId];
+          if (!s) { Owner.logout(); return; }
+          $("own-dash-title").textContent = (s.vehicle || s.id) + " (" + s.id + ")";
+          $("own-night-toggle").checked = Boolean(s.nightMode);
+          $("own-e-name").value = s.ownerName || "";
+          $("own-e-email").value = s.email || "";
+          $("own-e-ophone").value = s.ownerPhone || "";
+          $("own-e-fphone").value = s.familyPhone || "";
+          $("own-e-city").value = s.city || "";
+          $("own-e-state").value = s.state || "";
+          var logs = db.logs.filter(function (l) { return l.stickerId === s.id; });
+          $("own-logs-list").innerHTML = logs.length === 0
+            ? '<div style="font-size:0.8rem;color:var(--slate-500);">No scans recorded yet.</div>'
+            : logs.map(function (l) {
+                return '<div style="background:var(--slate-50);border:1px solid var(--slate-200);border-radius:8px;padding:8px 10px;font-size:0.78rem;"><strong>' + esc(l.type) + '</strong> — ' + esc(l.detail) + '<div style="color:var(--slate-500);font-size:0.72rem;">' + esc(fmtTime(l.time)) + '</div></div>';
+              }).join("");
+        },
+        toggleNight: function (on) {
+          var s = db.stickers[Owner.currentId];
+          if (!s) return;
+          s.nightMode = Boolean(on);
+          saveDB(); fbSyncSticker(s);
+          logEvent(s.id, "Privacy Mode", "Night Mode turned " + (on ? "ON" : "OFF"));
+          showToast("Night Privacy Mode " + (on ? "ON" : "OFF"), "info");
+        }
+      };
+
+      /* -------------------------------------------------------------------
+      8. UNIFIED DIRECTORY RENDERER, FRANCHISE & ADMIN PORTALS
+      ------------------------------------------------------------------- */
+      function sortStickersBySequence(list, dir) {
+        return list.slice().sort(function (a, b) {
+          var sa = parseInt(a.seqNo, 10) || 0, sb = parseInt(b.seqNo, 10) || 0;
+          if (sa !== sb) return dir === "desc" ? (sb - sa) : (sa - sb);
+          var ta = new Date(a.createdAt || 0).getTime(), tb = new Date(b.createdAt || 0).getTime();
+          return dir === "desc" ? (tb - ta) : (ta - tb);
+        });
+      }
+
+      function renderUnifiedDirectoryRows(list, isAdmin, allowDl) {
+        if (!list.length) {
+          return '<tr><td colspan="6" style="text-align:center;color:var(--slate-500);">No matching stickers found.</td></tr>';
+        }
+        return list.map(function (s) {
+          var isA = s.status === "active";
+          var seqLabel = "#" + String(s.seqNo || 0).padStart(3, "0");
+          var genTime = fmtTime(s.createdAt);
+          var actTime = isA && s.activatedAt ? fmtTime(s.activatedAt) : "";
+          var sourceTxt = isA ? (s.activatedBy || s.createdBy || "Admin HQ") : (s.createdBy || "Admin HQ");
+
+          var actions = '<button type="button" class="btn btn-xs btn-blue" style="margin-right:3px;" onclick="App.openSticker(\'' + esc(s.id) + '\')">Scan</button>';
+          if (isAdmin || allowDl) {
+            actions += '<button type="button" class="btn btn-xs btn-green" style="margin-right:3px;" onclick="Modals.openQr(\'' + esc(s.id) + '\')">QR</button>';
+          }
+          if (isAdmin) {
+            actions += '<button type="button" class="btn btn-xs btn-amber" style="margin-right:3px;" onclick="Modals.openEdit(\'' + esc(s.id) + '\')">Edit</button>';
+            if (isA) actions += '<button type="button" class="btn btn-xs btn-light" style="margin-right:3px;" onclick="Admin.resetSticker(\'' + esc(s.id) + '\')">Reset</button>';
+            actions += '<button type="button" class="btn btn-xs btn-red" onclick="Modals.openDelete(\'' + esc(s.id) + '\')">Del</button>';
+          }
+
+          return '<tr>' +
+            '<td><strong style="color:var(--navy-900);">' + seqLabel + '</strong></td>' +
+            '<td><strong>' + esc(s.id) + '</strong>' +
+              '<div style="font-size:0.73rem;color:var(--slate-500);">Gen: ' + esc(genTime) + '</div>' +
+              (actTime ? '<div style="font-size:0.73rem;color:var(--green-700);font-weight:700;">Act: ' + esc(actTime) + '</div>' : '') +
+            '</td>' +
+            '<td>' + (isA ? '<span class="badge-pill badge-active">ACTIVE</span>' : '<span class="badge-pill badge-blank">BLANK</span>') +
+              '<div style="font-size:0.73rem;color:var(--slate-600);margin-top:3px;font-weight:700;">' + esc(sourceTxt) + '</div>' +
+            '</td>' +
+            '<td><strong>' + esc(s.vehicle || "—") + '</strong><div style="font-size:0.75rem;color:var(--slate-500);">' + esc((s.city ? s.city + ", " : "") + (s.state || "—")) + '</div></td>' +
+            '<td>' + esc(s.ownerName || "Unassigned") + '<div style="font-size:0.74rem;color:var(--slate-500);">' + esc(s.email || "") + '</div></td>' +
+            '<td style="text-align:right;white-space:nowrap;">' + actions + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+
+      function buildMiniStickerCard(id, allowDl) {
+        var div = document.createElement("div");
+        div.className = "mini-sticker";
+        var img = document.createElement("img");
+        img.alt = id;
+        StickerEngine.previewIntoImg(id, img);
+        div.appendChild(img);
+        var lbl = document.createElement("strong");
+        lbl.textContent = id;
+        div.appendChild(lbl);
+        if (allowDl) {
+          var row = document.createElement("div");
+          row.className = "no-print";
+          row.style.cssText = "display:flex;gap:5px;";
+          row.innerHTML = '<button type="button" class="btn btn-xs btn-green" onclick="StickerEngine.download(\'' + esc(id) + '\',\'png\')">PNG</button>' +
+                          '<button type="button" class="btn btn-xs btn-blue" onclick="StickerEngine.download(\'' + esc(id) + '\',\'jpg\')">JPG</button>';
+          div.appendChild(row);
+        }
+        return div;
+      }
+
+      var Franchise = {
+        currentId: null,
+        logout: function () { Franchise.currentId = null; switchView("view-franchise-login"); showToast("Franchise logged out.", "info"); },
+        switchTab: function (t) {
+          ["gen", "act", "list"].forEach(function (k) {
+            $("fr-tab-" + k).classList.toggle("hidden", k !== t);
+            $("fr-tab-btn-" + k).classList.toggle("active", k === t);
+          });
+          Franchise.refresh();
+        },
+        refresh: function () {
+          var fr = db.franchises[Franchise.currentId];
+          if (!fr || fr.status !== "active") { Franchise.logout(); return; }
+          updateCloudBadges();
+          var perms = fr.permissions || { gen: true, act: true, dl: true, dir: true };
+          var mine = sortStickersBySequence(
+            Object.keys(db.stickers).map(function (k) { return db.stickers[k]; }).filter(function (s) { return s.franchiseId === fr.id; }),
+            ($("fr-dir-sort") && $("fr-dir-sort").value) || "asc"
+          );
+          var act = mine.filter(function (s) { return s.status === "active"; });
+          var blanks = mine.filter(function (s) { return s.status !== "active"; });
+
+          $("fr-header-name").textContent = fr.name + " (" + fr.id + ")";
+          $("fr-header-meta").textContent = "Partner: " + (fr.partnerName || fr.name) + " • Territory: " + (fr.district ? fr.district + ", " : "") + fr.state;
+          $("fr-stat-credits").textContent = fr.credits;
+          $("fr-stat-gen").textContent = mine.length;
+          $("fr-stat-act").textContent = act.length;
+
+          $("fr-gen-denied").classList.toggle("hidden", Boolean(perms.gen));
+          $("fr-gen-allowed").classList.toggle("hidden", !perms.gen);
+          $("fr-gen-submit").disabled = fr.credits <= 0;
+          $("fr-print-sheet-btn").classList.toggle("hidden", !perms.dl);
+
+          $("fr-act-denied").classList.toggle("hidden", Boolean(perms.act));
+          $("fr-act-form").classList.toggle("hidden", !perms.act);
+          $("fr-act-select").innerHTML = blanks.length === 0 ? '<option value="">No blank stickers left</option>' : blanks.map(function (s) { return '<option value="' + esc(s.id) + '">#' + (s.seqNo || 0) + ' — ' + esc(s.id) + ' (Blank)</option>'; }).join("");
+
+          $("fr-list-denied").classList.toggle("hidden", Boolean(perms.dir));
+          $("fr-list-controls").classList.toggle("hidden", !perms.dir);
+          $("fr-list-wrap").classList.toggle("hidden", !perms.dir);
+
+          var q = ($("fr-dir-search") && $("fr-dir-search").value || "").trim().toLowerCase();
+          var filtered = mine.filter(function (s) {
+            if (!q) return true;
+            return String(s.seqNo || "").indexOf(q) >= 0 || (s.id || "").toLowerCase().indexOf(q) >= 0 ||
+              (s.vehicle || "").toLowerCase().indexOf(q) >= 0 || (s.ownerName || "").toLowerCase().indexOf(q) >= 0 ||
+              (s.email || "").toLowerCase().indexOf(q) >= 0;
+          });
+          $("fr-list-tbody").innerHTML = renderUnifiedDirectoryRows(filtered, false, Boolean(perms.dl));
+        }
+      };
+
+      var Admin = {
+        unlocked: false,
+        lock: function () { Admin.unlocked = false; switchView("view-admin-login"); },
+        switchTab: function (t) {
+          ["fr", "bulk", "spot", "dir", "backup"].forEach(function (k) {
+            $("tab-" + k).classList.toggle("hidden", k !== t);
+            $("tab-btn-" + k).classList.toggle("active", k === t);
+          });
+          Admin.refresh();
+        },
+        refresh: function () {
+          updateCloudBadges();
+          var sortDir = ($("dir-sort") && $("dir-sort").value) || "asc";
+          var list = sortStickersBySequence(Object.keys(db.stickers).map(function (k) { return db.stickers[k]; }), sortDir);
+          var act = list.filter(function (s) { return s.status === "active"; });
+          var blanks = list.filter(function (s) { return s.status !== "active"; });
+          var frList = Object.keys(db.franchises).map(function (k) { return db.franchises[k]; }).sort(function (a, b) { return a.id.localeCompare(b.id); });
+
+          $("stat-total").textContent = list.length;
+          $("stat-active").textContent = act.length;
+          $("stat-blank").textContent = blanks.length;
+          $("stat-franchises").textContent = frList.length;
+          if ($("bulk-start")) $("bulk-start").value = getNextGlobalNumber();
+
+          $("admin-fr-tbody").innerHTML = frList.map(function (f) {
+            var isAct = f.status === "active";
+            return '<tr>' +
+              '<td><strong>' + esc(f.id) + '</strong><div style="font-size:0.72rem;color:var(--slate-500);">' + esc(f.certNo || "") + '</div></td>' +
+              '<td><strong>' + esc(f.name) + '</strong><div style="font-size:0.74rem;color:var(--slate-500);">' + esc(f.partnerName) + ' • PIN: ' + esc(f.pin) + '</div></td>' +
+              '<td>' + esc((f.district ? f.district + ", " : "") + f.state) + '</td>' +
+              '<td><strong>' + f.credits + '</strong></td>' +
+              '<td>' + (isAct ? '<span class="badge-pill badge-active">ACTIVE</span>' : '<span class="badge-pill badge-red">SUSPENDED</span>') + '</td>' +
+              '<td style="text-align:right;white-space:nowrap;">' +
+                '<button type="button" class="btn btn-xs btn-gold" style="margin-right:3px;" onclick="Certificate.open(\'' + esc(f.id) + '\')">Cert</button>' +
+                '<button type="button" class="btn btn-xs btn-green" style="margin-right:3px;" onclick="Admin.topUpFranchise(\'' + esc(f.id) + '\')">+10 Cr</button>' +
+                '<button type="button" class="btn btn-xs btn-light" onclick="Admin.toggleFranchise(\'' + esc(f.id) + '\')">' + (isAct ? "Suspend" : "Activate") + '</button>' +
+              '</td></tr>';
+          }).join("");
+
+          $("spot-select").innerHTML = '<option value="">-- Select Blank ID (' + blanks.length + ') --</option>' +
+            blanks.map(function (s) { return '<option value="' + esc(s.id) + '">#' + (s.seqNo || 0) + ' — ' + esc(s.id) + ' (Blank)</option>'; }).join("");
+
+          Admin.renderDirectory(list);
+
+          $("set-base-url").value = db.config.baseUrl || "https://rmsafepark.com";
+          $("set-fb-proj").value = db.config.firebaseProjectId || "";
+          $("set-fb-key").value = db.config.firebaseApiKey || "";
+          $("set-masked-provider").value = db.config.maskedProvider || "Free Direct Mode";
+          $("set-masked-url").value = db.config.maskedCallApiUrl || "";
+          $("set-sms-url").value = db.config.smsApiUrl || "";
+          $("set-email-url").value = db.config.emailOtpApiUrl || "";
+
+          $("audit-tbody").innerHTML = db.logs.slice(0, 60).map(function (l) {
+            return '<tr><td style="white-space:nowrap;">' + esc(fmtTime(l.time)) + '</td><td><strong>' + esc(l.stickerId) + '</strong></td><td>' + esc(l.type) + '</td><td>' + esc(l.detail) + '</td></tr>';
+          }).join("");
+        },
+        renderDirectory: function (all) {
+          var sortDir = ($("dir-sort") && $("dir-sort").value) || "asc";
+          var list = all || sortStickersBySequence(Object.keys(db.stickers).map(function (k) { return db.stickers[k]; }), sortDir);
+          var q = ($("dir-search").value || "").trim().toLowerCase();
+          var st = $("dir-state-filter").value || "all";
+          var filtered = list.filter(function (s) {
+            if (st !== "all" && (s.state || "") !== st) return false;
+            if (!q) return true;
+            return String(s.seqNo || "").indexOf(q) >= 0 || (s.id || "").toLowerCase().indexOf(q) >= 0 ||
+              (s.vehicle || "").toLowerCase().indexOf(q) >= 0 || (s.ownerName || "").toLowerCase().indexOf(q) >= 0 ||
+              (s.email || "").toLowerCase().indexOf(q) >= 0 || (s.franchiseId || "").toLowerCase().indexOf(q) >= 0 ||
+              (s.createdBy || "").toLowerCase().indexOf(q) >= 0 || (s.activatedBy || "").toLowerCase().indexOf(q) >= 0;
+          });
+          $("dir-tbody").innerHTML = renderUnifiedDirectoryRows(filtered, true, true);
+        },
+        topUpFranchise: function (fid) {
+          var f = db.franchises[fid]; if (!f) return;
+          f.credits = (parseInt(f.credits, 10) || 0) + 10;
+          saveDB(); logEvent(fid, "Credits Added", "+10 QR credits allotted by Admin"); Admin.refresh();
+          showToast("+10 credits added to " + fid, "success");
+        },
+        toggleFranchise: function (fid) {
+          var f = db.franchises[fid]; if (!f) return;
+          f.status = f.status === "active" ? "suspended" : "active";
+          saveDB(); logEvent(fid, "Franchise Status", "Changed to " + f.status); Admin.refresh();
+          showToast(fid + " is now " + f.status.toUpperCase(), "info");
+        },
+        resetSticker: function (id) {
+          Modals.openConfirm("Reset " + id + " to Blank?", "Clears vehicle & owner details so it can be re-activated.", function () {
+            var ex = db.stickers[id] || {};
+            db.stickers[id] = { seqNo: ex.seqNo || getNextSeqNo(), id: id, status: "blank", vehicle: "", ownerName: "", email: "", city: "", state: "", ownerPhone: "", familyPhone: "", bloodGroup: "", pin: "", nightMode: false, franchiseId: ex.franchiseId || "", createdBy: ex.createdBy || "Admin HQ", activatedBy: "", createdAt: ex.createdAt || new Date().toISOString(), activatedAt: "" };
+            saveDB(); fbSyncSticker(db.stickers[id]); logEvent(id, "Sticker Reset", "Reset to BLANK by Admin"); Admin.refresh(); showToast(id + " reset to BLANK.", "info");
+          });
+        },
+        exportCSV: function () {
+          var headers = ["Seq No", "Sticker ID", "Status", "Generated At", "Activated At", "Created By", "Activated By", "Vehicle", "Owner", "Email", "City", "State", "Owner Phone", "Family Phone", "Blood", "Night Mode"];
+          var sorted = sortStickersBySequence(Object.keys(db.stickers).map(function (k) { return db.stickers[k]; }), "asc");
+          var rows = sorted.map(function (s) {
+            return [s.seqNo || "", s.id, s.status, fmtTime(s.createdAt), s.activatedAt ? fmtTime(s.activatedAt) : "", s.createdBy || "Admin HQ", s.activatedBy || "", s.vehicle || "", s.ownerName || "", s.email || "", s.city || "", s.state || "", s.ownerPhone || "", s.familyPhone || "", s.bloodGroup || "", s.nightMode ? "ON" : "OFF"];
+          });
+          var csv = [headers].concat(rows).map(function (r) { return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(","); }).join("\n");
+          var a = document.createElement("a");
+          a.href = "data:text/csv;charset=utf-8," + encodeURIComponent(csv);
+          a.download = "RMSafePark_AllIndia_Directory.csv";
+          a.click();
+          showToast("Exported CSV directory!", "success");
+        },
+        downloadJSON: function () {
+          var a = document.createElement("a");
+          a.href = "data:application/json;charset=utf-8," + encodeURIComponent(JSON.stringify(db, null, 2));
+          a.download = "RMSafePark_FullBackup_" + new Date().toISOString().slice(0, 10) + ".json";
+          a.click();
+          showToast("Full JSON backup downloaded!", "success");
+        },
+        resetLogo: function () {
+          db.config.customLogo = "";
+          saveDB(); applyBrandLogos();
+          showToast("Restored default Radha Madhav SVG emblem.", "info");
+        }
+      };
+
+      var Certificate = {
+        open: function (fid) {
+          var f = db.franchises[cleanId(fid)];
+          if (!f) { showToast("Certificate not found.", "error"); return; }
+          $("cert-no").textContent = f.certNo || ("RMSP-FR-" + f.id);
+          $("cert-fid").textContent = f.id;
+          $("cert-bname").textContent = f.name;
+          $("cert-pname").textContent = f.partnerName || f.name;
+          $("cert-territory").textContent = (f.district ? f.district + ", " : "") + f.state;
+          $("cert-date").textContent = fmtTime(f.createdAt);
+          var c = $("cert-qr-canvas"), ctx = c.getContext("2d");
+          var base = (db.config.baseUrl || "https://rmsafepark.com").replace(/\/$/, "");
+          drawIsoQR(ctx, base + "/?cert=" + encodeURIComponent(f.id), 4, 4, 112);
+          switchView("view-certificate");
+        }
+      };
+
+      var Modals = {
+        activeQrId: "", deleteTargetId: "", confirmCb: null,
+        open: function (id) { $(id).classList.remove("hidden"); },
+        closeAll: function () { document.querySelectorAll(".modal-overlay").forEach(function (m) { m.classList.add("hidden"); }); },
+        openDup: function (msg) { $("dup-msg").textContent = msg; Modals.open("modal-dup"); },
+        openQr: function (id) {
+          Modals.activeQrId = id;
+          $("mqr-title").textContent = "Printable QR Sticker — " + id;
+          StickerEngine.previewIntoImg(id, $("mqr-img"));
+          Modals.open("modal-qr");
+        },
+        openEdit: function (id) {
+          var s = db.stickers[id]; if (!s) return;
+          $("edit-id").value = s.id;
+          $("edit-status").value = s.status || "blank";
+          $("edit-vehicle").value = s.vehicle || "";
+          $("edit-name").value = s.ownerName || "";
+          $("edit-owner-phone").value = s.ownerPhone || "";
+          $("edit-family-phone").value = s.familyPhone || "";
+          $("edit-email").value = s.email || "";
+          $("edit-city").value = s.city || "";
+          $("edit-state").value = s.state || "";
+          $("edit-blood").value = s.bloodGroup || "";
+          $("edit-pin").value = s.pin || "";
+          Modals.open("modal-edit");
+        },
+        openDelete: function (id) {
+          Modals.deleteTargetId = id;
+          $("del-target-id").textContent = id;
+          $("del-target-id-2").textContent = id;
+          $("delete-3step-form").reset();
+          Modals.open("modal-delete");
+        },
+        openConfirm: function (title, desc, cb) {
+          $("conf-title").textContent = title;
+          $("conf-desc").textContent = desc;
+          Modals.confirmCb = cb;
+          Modals.open("modal-confirm");
+        }
+      };
+
+      /* -------------------------------------------------------------------
+      9. EVENT BINDINGS
+      ------------------------------------------------------------------- */
+      function bindEvents() {
+        $("home-lookup-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          App.openSticker($("home-lookup-id").value);
+        });
+
+        $("conf-ok-btn").addEventListener("click", function () {
+          var fn = Modals.confirmCb;
+          Modals.closeAll();
+          if (typeof fn === "function") fn();
+        });
+
+        $("cb-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!activeCbContext) return;
+          var caller = digits10($("cb-caller-phone").value);
+          if (caller.length !== 10) { showToast("Enter a valid 10-digit mobile number.", "error"); return; }
+          var note = ($("cb-note").value || "").trim();
+          var ctx = activeCbContext, vNo = ctx.s.vehicle || ctx.s.id;
+          var msg = "URGENT " + ctx.alertType.toUpperCase() + " CALLBACK for Vehicle " + vNo + " (" + ctx.s.id + "). Please call back +91-" + caller + (note ? " Note: " + note : "") + " - RAGHAV MADHAV SAFE PARK";
+          logEvent(ctx.s.id, "Masked Callback", ctx.alertType + " (" + ctx.who + ") from +91-XXXXXX" + caller.slice(-4));
+          var api = (db.config.maskedCallApiUrl || "").trim();
+          if (api) {
+            showToast("Masked call connect ki ja rahi hai...", "info");
+            fetch(api, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                provider: db.config.maskedProvider,
+                stickerId: ctx.s.id,
+                alertType: ctx.alertType,
+                callerPhone: phone91(caller),
+                targetPhone: phone91(ctx.targetPhone10),
+                note: note
+              })
+            })
+              .then(function (r) {
+                return r.json().then(function (d) { return { ok: r.ok, data: d }; });
+              })
+              .then(function (res) {
+                if (res.ok && res.data && res.data.success) {
+                  showToast(res.data.message || "Call aa rahi hai! Phone uthayein.", "success");
+                } else {
+                  showToast("Error: " + ((res.data && res.data.error) || "Call fail ho gayi."), "error");
+                }
+              })
+              .catch(function () {
+                showToast("Masked API unreachable — neeche Private WA/SMS use karein.", "warning");
+              });
+          } else {
+            showToast("Callback logged! Numbers remain hidden.", "success");
+          }
+          $("cb-dispatch-box").classList.remove("hidden");
+          $("cb-wa-dispatch").onclick = function () { dispatchWA(ctx.targetPhone10, msg, ctx.s.id, ctx.alertType); };
+          $("cb-sms-dispatch").onclick = function () { dispatchSMS(ctx.targetPhone10, msg, ctx.s.id, ctx.alertType); };
+        });
+
+        $("blank-activate-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var id = cleanId(e.target.dataset.id);
+          var veh = $("ba-vehicle").value.trim().toUpperCase(), em = normEmail($("ba-email").value);
+          var oP = digits10($("ba-owner-phone").value), fP = digits10($("ba-family-phone").value), pin = String($("ba-pin").value).replace(/\D/g, "");
+          if (oP.length !== 10 || fP.length !== 10 || oP === fP || pin.length !== 4) { showToast("Enter two different 10-digit phones and 4-digit PIN.", "error"); return; }
+          if (checkDuplicateRecord(veh, oP, em, id)) return;
+          var ex = db.stickers[id] || {};
+          var nowIso = new Date().toISOString();
+          var rec = { seqNo: ex.seqNo || getNextSeqNo(), id: id, status: "active", vehicle: veh, ownerName: $("ba-name").value.trim(), email: em, city: $("ba-city").value.trim(), state: $("ba-state").value, ownerPhone: oP, familyPhone: fP, bloodGroup: $("ba-blood").value, pin: pin, nightMode: false, franchiseId: ex.franchiseId || "", createdBy: ex.createdBy || "Admin HQ", activatedBy: "Public On-Spot", createdAt: ex.createdAt || nowIso, activatedAt: nowIso };
+          db.stickers[id] = rec; saveDB(); fbSyncSticker(rec);
+          logEvent(id, "Blank Activated", "Linked to " + veh);
+          showToast("Sticker " + id + " activated!", "success");
+          renderEmergencyView(rec);
+        });
+
+        $("reg-step-2").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!SelfReg.verified) { SelfReg.setStep(1); return; }
+          var veh = $("reg-vehicle").value.trim().toUpperCase();
+          var fP = digits10($("reg-family-phone").value), pin = String($("reg-pin").value).replace(/\D/g, "");
+          if (fP.length !== 10 || fP === SelfReg.phone || pin.length !== 4) { showToast("Enter valid family mobile (different from yours) & 4-digit PIN.", "error"); return; }
+          if (checkDuplicateRecord(veh, SelfReg.phone, SelfReg.email, "")) return;
+          var id = getNextId("RMSP");
+          var seq = getNextSeqNo();
+          var nowIso = new Date().toISOString();
+          var rec = { seqNo: seq, id: id, status: "active", vehicle: veh, ownerName: $("reg-owner-name").value.trim(), email: SelfReg.email, city: $("reg-city").value.trim(), state: $("reg-state").value, ownerPhone: SelfReg.phone, familyPhone: fP, bloodGroup: $("reg-blood").value, pin: pin, nightMode: false, franchiseId: "", createdBy: "Self-Registered (Normal User)", activatedBy: "Self-Registered (Normal User)", createdAt: nowIso, activatedAt: nowIso };
+          db.stickers[id] = rec; saveDB(); fbSyncSticker(rec);
+          logEvent(id, "Self-Registered", "Seq #" + seq + " — Dual OTP verified for " + veh);
+          $("reg-done-id").textContent = id;
+          StickerEngine.previewIntoImg(id, $("reg-done-img"));
+          SelfReg.setStep(3);
+          showToast("QR " + id + " generated & activated!", "success");
+        });
+
+        $("owner-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var id = cleanId($("own-login-id").value), pin = $("own-login-pin").value.trim();
+          var s = db.stickers[id];
+          if (!s || s.status !== "active" || String(s.pin) !== pin) { showToast("Invalid Sticker ID or 4-digit PIN.", "error"); return; }
+          Owner.currentId = id; $("own-login-pin").value = "";
+          switchView("view-owner-dash"); Owner.renderDashboard();
+        });
+
+        $("own-edit-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var s = db.stickers[Owner.currentId]; if (!s) return;
+          var oP = digits10($("own-e-ophone").value), fP = digits10($("own-e-fphone").value), em = normEmail($("own-e-email").value);
+          if (oP.length !== 10 || fP.length !== 10 || oP === fP) { showToast("Enter two different 10-digit mobiles.", "error"); return; }
+          if (checkDuplicateRecord(s.vehicle, oP, em, s.id)) return;
+          s.ownerName = $("own-e-name").value.trim(); s.email = em; s.ownerPhone = oP; s.familyPhone = fP;
+          s.city = $("own-e-city").value.trim(); s.state = $("own-e-state").value;
+          saveDB(); fbSyncSticker(s); logEvent(s.id, "Owner Updated", "Updated contact details");
+          showToast("Owner details saved!", "success");
+        });
+
+        $("franchise-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fid = cleanId($("fr-login-id").value), pin = $("fr-login-pin").value.trim();
+          fbPullFullDB(false).then(function () {
+            var fr = db.franchises[fid];
+            if (!fr || String(fr.pin) !== pin) { showToast("Invalid Franchise ID or PIN.", "error"); return; }
+            if (fr.status !== "active") { showToast("Franchise SUSPENDED. Contact Head Office.", "error"); return; }
+            Franchise.currentId = fid; $("fr-login-pin").value = "";
+            switchView("view-franchise"); Franchise.refresh(); showToast("Welcome, " + fr.name + "!", "success");
+          });
+        });
+
+        $("fr-dir-search").addEventListener("input", function () { Franchise.refresh(); });
+        $("fr-dir-sort").addEventListener("change", function () { Franchise.refresh(); });
+
+        $("fr-gen-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fr = db.franchises[Franchise.currentId]; if (!fr || !fr.permissions.gen) return;
+          var qty = parseInt($("fr-gen-qty").value, 10) || 1;
+          if (qty > fr.credits) { showToast("Insufficient credits! Left: " + fr.credits, "error"); return; }
+          var grid = $("fr-bulk-grid"); grid.innerHTML = ""; $("fr-bulk-wrap").classList.remove("hidden");
+          for (var i = 0; i < qty; i++) {
+            var id = getNextId("RMSP");
+            var seq = getNextSeqNo();
+            var nowIso = new Date(Date.now() + i).toISOString();
+            db.stickers[id] = { seqNo: seq, id: id, status: "blank", vehicle: "", ownerName: "", email: "", city: "", state: "", ownerPhone: "", familyPhone: "", bloodGroup: "", pin: "", nightMode: false, franchiseId: fr.id, createdBy: "Franchise (" + fr.id + ")", activatedBy: "", createdAt: nowIso, activatedAt: "" };
+            fbSyncSticker(db.stickers[id]);
+            grid.appendChild(buildMiniStickerCard(id, fr.permissions.dl));
+          }
+          fr.credits -= qty; saveDB(); logEvent(fr.id, "Franchise Bulk QR", "Generated " + qty + " blank QRs in global sequence"); Franchise.refresh();
+          showToast("Generated " + qty + " blank QRs!", "success");
+        });
+
+        $("fr-act-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fr = db.franchises[Franchise.currentId]; if (!fr || !fr.permissions.act) return;
+          var id = cleanId($("fr-act-select").value), s = db.stickers[id];
+          if (!s || s.franchiseId !== fr.id || s.status === "active") { showToast("Select a valid blank sticker.", "error"); return; }
+          var veh = $("fr-act-vehicle").value.trim().toUpperCase(), em = normEmail($("fr-act-email").value);
+          var oP = digits10($("fr-act-owner-phone").value), fP = digits10($("fr-act-family-phone").value), pin = String($("fr-act-pin").value).replace(/\D/g, "");
+          if (oP.length !== 10 || fP.length !== 10 || oP === fP || pin.length !== 4) { showToast("Check phones & 4-digit PIN.", "error"); return; }
+          if (checkDuplicateRecord(veh, oP, em, id)) return;
+          var nowIso = new Date().toISOString();
+          db.stickers[id] = { seqNo: s.seqNo || getNextSeqNo(), id: id, status: "active", vehicle: veh, ownerName: $("fr-act-name").value.trim(), email: em, city: $("fr-act-city").value.trim(), state: $("fr-act-state").value, ownerPhone: oP, familyPhone: fP, bloodGroup: $("fr-act-blood").value, pin: pin, nightMode: false, franchiseId: fr.id, createdBy: s.createdBy || ("Franchise (" + fr.id + ")"), activatedBy: "Franchise (" + fr.id + ")", createdAt: s.createdAt || nowIso, activatedAt: nowIso };
+          saveDB(); fbSyncSticker(db.stickers[id]); logEvent(id, "Franchise Activation", "Activated by " + fr.id + " for " + veh);
+          e.target.reset(); Franchise.refresh(); if (fr.permissions.dl) Modals.openQr(id);
+          showToast("Customer QR " + id + " activated!", "success");
+        });
+
+        $("admin-login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var enteredPin = $("admin-pin-input").value.trim();
+          fbPullFullDB(false).then(function () {
+            if (enteredPin === String(db.adminPin)) {
+              Admin.unlocked = true; $("admin-pin-input").value = ""; switchView("view-admin"); Admin.refresh();
+            } else { showToast("Incorrect Admin PIN.", "error"); }
+          });
+        });
+
+        $("admin-fr-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var fid = getNextFranchiseId();
+          var certNo = "RMSP-FR-" + new Date().getFullYear() + "-" + fid.replace(/\D/g, "");
+          db.franchises[fid] = {
+            id: fid, certNo: certNo, name: $("af-name").value.trim(), partnerName: $("af-partner").value.trim(),
+            phone: digits10($("af-phone").value), email: normEmail($("af-email").value),
+            district: $("af-district").value.trim(), state: $("af-state").value,
+            pin: $("af-pin").value.trim() || "2222", credits: parseInt($("af-credits").value, 10) || 10,
+            status: "active",
+            permissions: { gen: $("af-p-gen").checked, act: $("af-p-act").checked, dl: $("af-p-dl").checked, dir: $("af-p-dir").checked },
+            createdAt: new Date().toISOString()
+          };
+          saveDB(); logEvent(fid, "Franchise Allotted", "Issued Lifetime Certificate " + certNo);
+          e.target.reset(); Admin.refresh(); showToast("Franchise " + fid + " registered!", "success");
+        });
+
+        $("bulk-gen-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var pre = cleanId($("bulk-prefix").value) || "RMSP", start = parseInt($("bulk-start").value, 10) || getNextGlobalNumber(), qty = Math.min(50, Math.max(1, parseInt($("bulk-qty").value, 10) || 1));
+          var grid = $("bulk-print-grid"); grid.innerHTML = ""; $("bulk-output-wrap").classList.remove("hidden");
+          for (var i = 0; i < qty; i++) {
+            var id = pre + (start + i);
+            if (!db.stickers[id]) {
+              var seq = getNextSeqNo();
+              var nowIso = new Date(Date.now() + i).toISOString();
+              db.stickers[id] = { seqNo: seq, id: id, status: "blank", vehicle: "", ownerName: "", email: "", city: "", state: "", ownerPhone: "", familyPhone: "", bloodGroup: "", pin: "", nightMode: false, franchiseId: "", createdBy: "Admin HQ", activatedBy: "", createdAt: nowIso, activatedAt: "" };
+              fbSyncSticker(db.stickers[id]);
+            }
+            grid.appendChild(buildMiniStickerCard(id, true));
+          }
+          saveDB(); logEvent("ADMIN", "Bulk QR Generated", "Generated " + qty + " blank QRs in global sequence"); $("bulk-start").value = getNextGlobalNumber(); Admin.refresh();
+          showToast("Generated " + qty + " scannable blank QRs!", "success");
+        });
+
+        $("spot-select").addEventListener("change", function (e) { if (e.target.value) $("spot-id").value = e.target.value; });
+        $("spot-act-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var id = cleanId($("spot-id").value), veh = $("spot-vehicle").value.trim().toUpperCase(), em = normEmail($("spot-email").value);
+          var oP = digits10($("spot-owner-phone").value), fP = digits10($("spot-family-phone").value), pin = String($("spot-pin").value).replace(/\D/g, "");
+          if (!id || oP.length !== 10 || fP.length !== 10 || oP === fP || pin.length !== 4) { showToast("Check ID, phones, and 4-digit PIN.", "error"); return; }
+          if (checkDuplicateRecord(veh, oP, em, id)) return;
+          var ex = db.stickers[id] || {};
+          var nowIso = new Date().toISOString();
+          db.stickers[id] = { seqNo: ex.seqNo || getNextSeqNo(), id: id, status: "active", vehicle: veh, ownerName: $("spot-name").value.trim(), email: em, city: $("spot-city").value.trim(), state: $("spot-state").value, ownerPhone: oP, familyPhone: fP, bloodGroup: $("spot-blood").value, pin: pin, nightMode: false, franchiseId: ex.franchiseId || "", createdBy: ex.createdBy || "Admin HQ", activatedBy: "Admin HQ", createdAt: ex.createdAt || nowIso, activatedAt: nowIso };
+          saveDB(); fbSyncSticker(db.stickers[id]); logEvent(id, "Admin Activation", "Activated for " + veh);
+          e.target.reset(); Admin.refresh(); Modals.openQr(id); showToast("Sticker " + id + " activated!", "success");
+        });
+
+        $("dir-search").addEventListener("input", function () { Admin.renderDirectory(); });
+        $("dir-state-filter").addEventListener("change", function () { Admin.renderDirectory(); });
+        $("dir-sort").addEventListener("change", function () { Admin.renderDirectory(); });
+
+        $("edit-record-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var id = cleanId($("edit-id").value), ex = db.stickers[id] || { id: id };
+          var veh = $("edit-vehicle").value.trim().toUpperCase(), em = normEmail($("edit-email").value), oP = digits10($("edit-owner-phone").value);
+          if ($("edit-status").value === "active" && checkDuplicateRecord(veh, oP, em, id)) return;
+          var isNowActive = $("edit-status").value === "active";
+          db.stickers[id] = { seqNo: ex.seqNo || getNextSeqNo(), id: id, status: $("edit-status").value, vehicle: veh, ownerName: $("edit-name").value.trim(), email: em, city: $("edit-city").value.trim(), state: $("edit-state").value, ownerPhone: oP, familyPhone: digits10($("edit-family-phone").value), bloodGroup: $("edit-blood").value, pin: $("edit-pin").value.trim(), nightMode: Boolean(ex.nightMode), franchiseId: ex.franchiseId || "", createdBy: ex.createdBy || "Admin HQ", activatedBy: isNowActive ? (ex.activatedBy || "Admin HQ") : "", createdAt: ex.createdAt || new Date().toISOString(), activatedAt: isNowActive ? (ex.activatedAt || new Date().toISOString()) : "" };
+          saveDB(); fbSyncSticker(db.stickers[id]); logEvent(id, "Admin Edited", "Updated record"); Modals.closeAll(); Admin.refresh(); showToast("Updated " + id, "success");
+        });
+
+        $("delete-3step-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var target = Modals.deleteTargetId;
+          if (!$("del-step1-chk").checked || cleanId($("del-step2-id").value) !== target || $("del-step3-pin").value.trim() !== String(db.adminPin)) {
+            showToast("All 3 confirmation steps must match!", "error"); return;
+          }
+          delete db.stickers[target];
+          saveDB(); logEvent(target, "Permanent Delete", "Deleted via 3-step confirmation by Admin");
+          Modals.closeAll(); Admin.refresh(); showToast("Permanently deleted " + target, "info");
+        });
+
+        $("settings-api-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          db.config.baseUrl = $("set-base-url").value.trim().replace(/\/$/, "") || "https://rmsafepark.com";
+          db.config.maskedProvider = $("set-masked-provider").value;
+          db.config.maskedCallApiUrl = $("set-masked-url").value.trim();
+          db.config.smsApiUrl = $("set-sms-url").value.trim();
+          db.config.emailOtpApiUrl = $("set-email-url").value.trim();
+          db.config.firebaseProjectId = $("set-fb-proj").value.trim();
+          db.config.firebaseApiKey = $("set-fb-key").value.trim();
+          saveDB(); updateCloudBadges(); logEvent("ADMIN", "API Settings", "Updated API & Cloud Sync configuration"); showToast("API settings saved!", "success");
+        });
+
+        $("logo-upload-input").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0]; if (!f) return;
+          var r = new FileReader();
+          r.onload = function () { db.config.customLogo = r.result; saveDB(); applyBrandLogos(); showToast("Custom Radha Madhav logo applied!", "success"); };
+          r.readAsDataURL(f);
+        });
+
+        $("json-restore-input").addEventListener("change", function (e) {
+          var f = e.target.files && e.target.files[0]; if (!f) return;
+          var r = new FileReader();
+          r.onload = function () {
+            try {
+              var parsed = JSON.parse(r.result);
+              if (!parsed || !parsed.stickers) throw new Error("Invalid");
+              db = normalizeSequence(parsed); saveDB(); applyBrandLogos(); Admin.refresh();
+              showToast("Database restored from JSON backup!", "success");
+            } catch (err) { showToast("Invalid JSON backup file.", "error"); }
+          };
+          r.readAsText(f);
+        });
+
+        $("admin-pin-change-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var np = $("new-admin-pin").value.trim();
+          if (np.length < 4) { showToast("PIN must be at least 4 characters.", "error"); return; }
+          db.adminPin = np; saveDB(); $("new-admin-pin").value = "";
+          logEvent("ADMIN", "Security", "Master Admin PIN updated");
+          showToast("Master Admin PIN updated!", "success");
+        });
+      }
+
+      /* -------------------------------------------------------------------
+      10. EXPOSE GLOBALS & BOOTSTRAP
+      ------------------------------------------------------------------- */
+      window.$ = $;
+      window.App = App;
+      window.SelfReg = SelfReg;
+      window.Owner = Owner;
+      window.Franchise = Franchise;
+      window.Admin = Admin;
+      window.Certificate = Certificate;
+      window.Modals = Modals;
+      window.StickerEngine = StickerEngine;
+
+      db = loadDB();
+      populateStates();
+      applyBrandLogos();
+      updateCloudBadges();
+      bindEvents();
+      if (hasCloudConfig()) fbPullFullDB(false);
+
+      var params = new URLSearchParams(window.location.search);
+      if (params.get("cert")) {
+        Certificate.open(params.get("cert"));
+      } else if (params.get("id")) {
+        App.openSticker(params.get("id"), params.get("d"));
+      } else {
+        switchView("view-home");
+      }
+    })();
+  </script>
+</body>
+</html>
