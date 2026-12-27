@@ -1032,10 +1032,17 @@
           <h2 style="font-size:1.2rem; margin-top:6px;">Master Admin Login</h2>
           <p style="font-size:0.8rem; color:var(--slate-600);">Default PIN: <strong>1234</strong> (Change anytime in Tab 5)</p>
         </div>
-        <form id="admin-login-form" class="stack-sm">
-          <div class="field"><label>Master Admin PIN *</label><input id="admin-pin-input" type="password" class="input" placeholder="Enter Admin PIN" required /></div>
-          <button type="submit" class="btn btn-navy btn-full">Unlock Master Admin Panel</button>
-        </form>
+<form id="admin-login-form" class="stack-sm">
+  <div class="field">
+    <label>Admin Email *</label>
+    <input id="admin-email-input" type="email" class="input" value="info@rmsafepark.com" required />
+  </div>
+  <div class="field">
+    <label>Admin Password (Firebase) *</label>
+    <input id="admin-password-input" type="password" class="input" placeholder="Enter Firebase Password" required />
+  </div>
+  <button type="submit" class="btn btn-navy btn-full">Unlock Master Admin Panel</button>
+</form>
       </div>
     </section>
 
@@ -1678,31 +1685,72 @@
       }
 
       /* -------------------------------------------------------------------
-      3. FULL MULTI-DEVICE FIREBASE FIRESTORE CLOUD SYNC
+/* -------------------------------------------------------------------
+3. SECURE FIREBASE AUTH + FIRESTORE CLOUD SYNC
       ------------------------------------------------------------------- */
+      var fbIdToken = localStorage.getItem("rmsp_fb_id_token") || "";
+      var fbAuthEmail = localStorage.getItem("rmsp_fb_email") || "";
+
+      function getAuthHeaders() {
+        var h = { "Content-Type": "application/json" };
+        if (fbIdToken) h["Authorization"] = "Bearer " + fbIdToken;
+        return h;
+      }
+
+      function fbSignInWithEmail(email, password) {
+        if (!hasCloudConfig()) return Promise.reject(new Error("Firebase API Key missing in Admin Tab 5."));
+        var key = db.config.firebaseApiKey.trim();
+        var url = "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(key);
+        return fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
+        })
+          .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, data: d }; }); })
+          .then(function (res) {
+            if (!res.ok || !res.data.idToken) {
+              var errMsg = (res.data && res.data.error && res.data.error.message) || "Invalid Email or Password";
+              throw new Error(errMsg);
+            }
+            fbIdToken = res.data.idToken;
+            fbAuthEmail = res.data.email || email;
+            localStorage.setItem("rmsp_fb_id_token", fbIdToken);
+            localStorage.setItem("rmsp_fb_email", fbAuthEmail);
+            return res.data;
+          });
+      }
+
+      function fbSignOut() {
+        fbIdToken = "";
+        fbAuthEmail = "";
+        localStorage.removeItem("rmsp_fb_id_token");
+        localStorage.removeItem("rmsp_fb_email");
+        updateCloudBadges();
+      }
+
       function hasCloudConfig() {
         return Boolean(db && db.config && (db.config.firebaseProjectId || "").trim() && (db.config.firebaseApiKey || "").trim());
       }
 
       function updateCloudBadges(statusText) {
-        var txt = statusText || (hasCloudConfig() ? "☁️ Cloud Sync Live" : "💾 Local Mode (Add Firebase in Tab 5)");
+        var txt = statusText || (hasCloudConfig() ? (fbIdToken ? "☁️ Cloud Sync Live" : "🔒 Admin Login Required") : "💾 Local Mode (Add Firebase in Tab 5)");
         document.querySelectorAll(".js-cloud-badge").forEach(function (el) {
           el.textContent = txt;
-          el.className = "badge-pill js-cloud-badge " + (hasCloudConfig() ? "badge-active" : "badge-blank");
+          el.className = "badge-pill js-cloud-badge " + (hasCloudConfig() && fbIdToken ? "badge-active" : "badge-blank");
         });
       }
 
       function fbPushFullDB() {
-        if (!hasCloudConfig()) return;
-        var pid = db.config.firebaseProjectId.trim(), key = db.config.firebaseApiKey.trim();
-        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/rmsp_sync/master?key=" + encodeURIComponent(key);
+        if (!hasCloudConfig() || !fbIdToken) return;
+        var pid = db.config.firebaseProjectId.trim();
+        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/rmsp_sync/master";
         var payload = {
           fields: {
             json: { stringValue: JSON.stringify(db) },
             updatedAt: { stringValue: new Date().toISOString() }
           }
         };
-        fetch(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+        fetch(url, { method: "PATCH", headers: getAuthHeaders(), body: JSON.stringify(payload) })
           .then(function (r) { if (r.ok) updateCloudBadges("☁️ Cloud Synced"); })
           .catch(function () {});
       }
@@ -1713,16 +1761,20 @@
           if (notify) showToast("Add Firebase Project ID & API Key in Admin Tab 5 for multi-device Cloud Sync.", "warning");
           return Promise.resolve(false);
         }
-        var pid = db.config.firebaseProjectId.trim(), key = db.config.firebaseApiKey.trim();
-        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/rmsp_sync/master?key=" + encodeURIComponent(key);
+        if (!fbIdToken) {
+          updateCloudBadges("🔒 Admin Login Required");
+          return Promise.resolve(false);
+        }
+        var pid = db.config.firebaseProjectId.trim();
+        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/rmsp_sync/master";
         updateCloudBadges("🔄 Syncing Cloud...");
-        return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+        return fetch(url, { headers: getAuthHeaders() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
           if (doc && doc.fields && doc.fields.json && doc.fields.json.stringValue) {
             var cloudDB = JSON.parse(doc.fields.json.stringValue);
             if (cloudDB && cloudDB.stickers) {
               cloudDB.config = Object.assign({}, db.config, cloudDB.config || {});
               if (!cloudDB.config.firebaseProjectId) cloudDB.config.firebaseProjectId = pid;
-              if (!cloudDB.config.firebaseApiKey) cloudDB.config.firebaseApiKey = key;
+              if (!cloudDB.config.firebaseApiKey) cloudDB.config.firebaseApiKey = db.config.firebaseApiKey;
               db = normalizeSequence(cloudDB);
               saveDB(db, true);
               applyBrandLogos();
@@ -1736,22 +1788,22 @@
           if (notify) showToast("Cloud initialized with current database!", "success");
           return true;
         }).catch(function () {
-          updateCloudBadges("⚠️ Cloud Offline");
-          if (notify) showToast("Cloud sync failed. Check Firebase keys/rules.", "error");
+          updateCloudBadges("⚠️ Token Expired / Offline");
+          if (notify) showToast("Cloud sync failed. Please logout and login again.", "error");
           return false;
         });
       }
 
       function fbSyncSticker(sticker) {
-        if (!hasCloudConfig() || !sticker || !sticker.id) return;
-        var pid = db.config.firebaseProjectId.trim(), key = db.config.firebaseApiKey.trim();
-        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/stickers/" + encodeURIComponent(sticker.id) + "?key=" + encodeURIComponent(key);
+        if (!hasCloudConfig() || !sticker || !sticker.id || !fbIdToken) return;
+        var pid = db.config.firebaseProjectId.trim();
+        var url = "https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(pid) + "/databases/(default)/documents/stickers/" + encodeURIComponent(sticker.id);
         var fields = {};
         Object.keys(sticker).forEach(function (k) {
           var v = sticker[k];
           fields[k] = typeof v === "boolean" ? { booleanValue: v } : (typeof v === "number" ? { integerValue: String(v) } : { stringValue: String(v || "") });
         });
-        fetch(url, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: fields }) }).catch(function () {});
+        fetch(url, { method: "PATCH", headers: getAuthHeaders(), body: JSON.stringify({ fields: fields }) }).catch(function () {});
         fbPushFullDB();
       }
 
@@ -2389,7 +2441,7 @@
 
       var Admin = {
         unlocked: false,
-        lock: function () { Admin.unlocked = false; switchView("view-admin-login"); },
+        lock: function () { Admin.unlocked = false; fbSignOut(); switchView("view-admin-login"); showToast("Admin locked & signed out.", "info"); },
         switchTab: function (t) {
           ["fr", "bulk", "spot", "dir", "backup"].forEach(function (k) {
             $("tab-" + k).classList.toggle("hidden", k !== t);
@@ -2729,12 +2781,27 @@
 
         $("admin-login-form").addEventListener("submit", function (e) {
           e.preventDefault();
-          var enteredPin = $("admin-pin-input").value.trim();
-          fbPullFullDB(false).then(function () {
-            if (enteredPin === String(db.adminPin)) {
-              Admin.unlocked = true; $("admin-pin-input").value = ""; switchView("view-admin"); Admin.refresh();
-            } else { showToast("Incorrect Admin PIN.", "error"); }
-          });
+          var email = $("admin-email-input").value.trim().toLowerCase();
+          var pwd = $("admin-password-input").value;
+          if (!hasCloudConfig()) {
+            showToast("Firebase Project ID aur API Key pehle Tab 5 mein save karein.", "error");
+            return;
+          }
+          showToast("Verifying Admin login...", "info");
+          fbSignInWithEmail(email, pwd)
+            .then(function () {
+              Admin.unlocked = true;
+              $("admin-password-input").value = "";
+              return fbPullFullDB(true);
+            })
+            .then(function () {
+              switchView("view-admin");
+              Admin.refresh();
+              showToast("Secure Admin Login Successful!", "success");
+            })
+            .catch(function (err) {
+              showToast("Login Failed: " + err.message, "error");
+            });
         });
 
         $("admin-fr-form").addEventListener("submit", function (e) {
