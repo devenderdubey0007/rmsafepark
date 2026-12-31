@@ -1602,6 +1602,9 @@
             if (p && p.stickers) {
               if (!p.adminPin) p.adminPin = "1234";
               if (!p.config) p.config = createDefaultDB().config;
+              var defaultConfig = createDefaultDB().config;
+              p.config.firebaseProjectId = p.config.firebaseProjectId || defaultConfig.firebaseProjectId;
+              p.config.firebaseApiKey = p.config.firebaseApiKey || defaultConfig.firebaseApiKey;          
               if (!p.franchises) p.franchises = createDefaultDB().franchises;
               if (!Array.isArray(p.logs)) p.logs = [];
               return normalizeSequence(p);
