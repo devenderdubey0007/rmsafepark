@@ -772,28 +772,29 @@
     <section id="view-selfreg" class="view narrow stack-md hidden">
       <div class="card card-pad stack-md">
         <div>
-          <span class="badge-pill badge-green">✨ 100% FREE TESTING • DUAL OTP VERIFIED</span>
+          <span class="badge-pill badge-amber">✉️ Secure Email OTP • Mobile OTP Setup Pending</span>
           <h2 style="font-size:1.22rem; margin-top:6px;">Self-Register &amp; Generate Your Vehicle QR</h2>
           <div style="display:flex; gap:6px; margin-top:8px;">
-            <span id="reg-ind-1" class="badge-pill badge-blue">1. Dual OTP</span>
+            <span id="reg-ind-1" class="badge-pill badge-blue">1. Email Verification</span>
             <span id="reg-ind-2" class="badge-pill badge-blank">2. Vehicle Details</span>
             <span id="reg-ind-3" class="badge-pill badge-blank">3. Download QR</span>
           </div>
         </div>
 
-        <!-- Step 1: Mobile + Email Dual OTP -->
+        <!-- Step 1: Secure Email OTP; SMS verification will be enabled after 2Factor setup -->
         <div id="reg-step-1" class="stack-sm">
           <div class="field"><label>Owner Mobile Number (10-digit) *</label><input id="reg-phone" type="tel" maxlength="10" class="input" placeholder="Enter 10-digit mobile" /></div>
           <div class="field"><label>Recovery Email ID *</label><input id="reg-email" type="email" class="input" placeholder="Enter valid email ID" /></div>
-          <button type="button" class="btn btn-blue btn-full" onclick="SelfReg.sendDualOTP()">📲 Send Dual OTP (Mobile + Email)</button>
+          <button type="button" class="btn btn-blue btn-full" id="reg-send-email-otp" onclick="SelfReg.sendDualOTP()">✉️ Send Email OTP</button>
 
           <div id="reg-otp-box" class="stack-sm hidden" style="background:var(--blue-50); border:1px solid #bfdbfe; padding:12px; border-radius:10px;">
-            <div id="reg-demo-otp-msg" style="font-size:0.8rem; font-weight:700; color:var(--navy-900);"></div>
-            <div class="grid-2">
-              <div class="field"><label>Mobile OTP (6-digit) *</label><input id="reg-mobile-otp" maxlength="6" class="input" placeholder="6-digit OTP" /></div>
-              <div class="field"><label>Email OTP (6-digit) *</label><input id="reg-email-otp" maxlength="6" class="input" placeholder="6-digit OTP" /></div>
-            </div>
-            <button type="button" class="btn btn-green btn-full" onclick="SelfReg.verifyDualOTP()">✅ Verify Dual OTP &amp; Continue →</button>
+            <div id="reg-demo-otp-msg" style="font-size:0.85rem; font-weight:700; color:var(--navy-900);">Enter the OTP sent to your email. The OTP is not displayed on this website.</div>
+            <div class="field"><label>Email OTP (6-digit) *</label><input id="reg-email-otp" inputmode="numeric" maxlength="6" class="input" placeholder="Enter email OTP" autocomplete="one-time-code" /></div>
+            <button type="button" class="btn btn-green btn-full" id="reg-verify-email-otp" onclick="SelfReg.verifyDualOTP()">✅ Verify Email OTP</button>
+          </div>
+          <div id="reg-sms-pending" class="hidden" style="padding:12px;border:1px solid #f59e0b;border-radius:10px;background:#fffbeb;color:#92400e;font-size:0.9rem;">
+            <strong>Email verified successfully.</strong><br>
+            Mobile SMS OTP verification is not active yet. For security, registration and QR activation will remain unavailable until mobile OTP is integrated.
           </div>
         </div>
 
@@ -2222,12 +2223,16 @@
       7. SELF-REGISTRATION (DUAL OTP) & OWNER PORTAL + RECOVERY
       ------------------------------------------------------------------- */
       var SelfReg = {
-        phone: "", email: "", mOtp: "", eOtp: "", verified: false,
+        phone: "", email: "", emailVerified: false, verified: false,
         reset: function () {
-          SelfReg.verified = false;
-          $("reg-phone").value = ""; $("reg-email").value = "";
+          SelfReg.phone = ""; SelfReg.email = ""; SelfReg.emailVerified = false; SelfReg.verified = false;
+          $("reg-phone").value = ""; $("reg-email").value = ""; $("reg-email-otp").value = "";
           $("reg-otp-box").classList.add("hidden");
+          $("reg-sms-pending").classList.add("hidden");
+          $("reg-demo-otp-msg").textContent = "Enter the OTP sent to your email. The OTP is not displayed on this website.";
           $("reg-step-2").reset();
+          $("reg-send-email-otp").disabled = false;
+          $("reg-verify-email-otp").disabled = false;
           SelfReg.setStep(1);
         },
         setStep: function (n) {
@@ -2236,24 +2241,48 @@
             $("reg-ind-" + i).className = "badge-pill " + (i <= n ? "badge-blue" : "badge-blank");
           });
         },
-        sendDualOTP: function () {
+        sendDualOTP: async function () {
           var p = digits10($("reg-phone").value), em = normEmail($("reg-email").value);
           if (p.length !== 10 || em.indexOf("@") < 1) { showToast("Enter valid 10-digit mobile and email ID.", "error"); return; }
           if (checkDuplicateRecord("", p, em, "")) return;
-          SelfReg.phone = p; SelfReg.email = em;
-          SelfReg.mOtp = String(Math.floor(100000 + Math.random() * 900000));
-          SelfReg.eOtp = String(Math.floor(100000 + Math.random() * 900000));
-          $("reg-demo-otp-msg").textContent = "Testing Mode Dual OTP — Mobile OTP: " + SelfReg.mOtp + " | Email OTP: " + SelfReg.eOtp;
+          SelfReg.phone = p; SelfReg.email = em; SelfReg.emailVerified = false; SelfReg.verified = false;
+          var btn = $("reg-send-email-otp"); btn.disabled = true;
+          $("reg-demo-otp-msg").textContent = "Sending a secure OTP to your email...";
           $("reg-otp-box").classList.remove("hidden");
-          showToast("Dual OTP sent to Mobile & Email!", "success");
-        },
-        verifyDualOTP: function () {
-          if ($("reg-mobile-otp").value.trim() !== SelfReg.mOtp || $("reg-email-otp").value.trim() !== SelfReg.eOtp) {
-            showToast("Incorrect Mobile or Email OTP.", "error"); return;
+          try {
+            var response = await fetch("/.netlify/functions/send-email-otp", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email: em, phone: p })
+            });
+            var result = await response.json().catch(function () { return {}; });
+            if (!response.ok || !result.success) throw new Error(result.message || "Could not send email OTP.");
+            $("reg-demo-otp-msg").textContent = "OTP sent to " + em + ". Check Inbox and Spam. OTP expires in 10 minutes.";
+            showToast("Email OTP sent successfully.", "success");
+          } catch (err) {
+            $("reg-demo-otp-msg").textContent = err.message || "Email OTP could not be sent. Please try again later.";
+            showToast(err.message || "Email OTP sending failed.", "error");
+            btn.disabled = false;
           }
-          SelfReg.verified = true;
-          SelfReg.setStep(2);
-          showToast("Dual OTP Verified! Enter vehicle details.", "success");
+        },
+        verifyDualOTP: async function () {
+          var otp = $("reg-email-otp").value.trim();
+          if (!/^\\d{6}$/.test(otp)) { showToast("Enter the 6-digit email OTP.", "error"); return; }
+          var btn = $("reg-verify-email-otp"); btn.disabled = true;
+          try {
+            var response = await fetch("/.netlify/functions/verify-email-otp", {
+              method: "POST", headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email: SelfReg.email, otp: otp })
+            });
+            var result = await response.json().catch(function () { return {}; });
+            if (!response.ok || !result.success) throw new Error(result.message || "Email OTP verification failed.");
+            SelfReg.emailVerified = true;
+            $("reg-demo-otp-msg").textContent = "Email address verified successfully.";
+            $("reg-sms-pending").classList.remove("hidden");
+            showToast("Email verified. Mobile OTP is still pending.", "success");
+          } catch (err) {
+            showToast(err.message || "Incorrect or expired OTP.", "error");
+            btn.disabled = false;
+          }
         }
       };
 
@@ -2695,7 +2724,14 @@
 
         $("reg-step-2").addEventListener("submit", function (e) {
           e.preventDefault();
-          if (!SelfReg.verified) { SelfReg.setStep(1); return; }
+          if (!SelfReg.verified || !SelfReg.emailVerified) {
+            SelfReg.setStep(1);
+            showToast("Email verification and active Mobile SMS OTP are required. Registration is currently on hold.", "error");
+            return;
+          }
+          // Option A: keep public self-registration disabled until real SMS OTP is integrated.
+          showToast("Mobile SMS OTP is not active yet. Registration remains on hold.", "error");
+          return;
           var veh = $("reg-vehicle").value.trim().toUpperCase();
           var fP = digits10($("reg-family-phone").value), pin = String($("reg-pin").value).replace(/\D/g, "");
           if (fP.length !== 10 || fP === SelfReg.phone || pin.length !== 4) { showToast("Enter valid family mobile (different from yours) & 4-digit PIN.", "error"); return; }
