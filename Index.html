@@ -2266,7 +2266,7 @@
         },
         verifyDualOTP: async function () {
           var otp = $("reg-email-otp").value.trim();
-          if (!/^\\d{6}$/.test(otp)) { showToast("Enter the 6-digit email OTP.", "error"); return; }
+          if (!/^\d{6}$/.test(otp)) { showToast("Enter the 6-digit email OTP.", "error"); return; }
           var btn = $("reg-verify-email-otp"); btn.disabled = true;
           try {
             var response = await fetch("/.netlify/functions/verify-email-otp", {
